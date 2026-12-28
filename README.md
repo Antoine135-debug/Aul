@@ -1,6 +1,6 @@
 # Imprint
 
-Learn a little about everything, in three-minute lessons. Imprint is a web app you can add to your phone's home screen. It has 10 topics and 30 lessons, with daily goals, streaks and reviews that bring questions back before you forget them.
+Learn a little about everything, in three-minute lessons. Imprint is a web app you can add to your phone's home screen. It has 16 topics and 58 lessons, with daily goals, streaks and reviews that bring questions back before you forget them.
 
 ## Put it online (free)
 

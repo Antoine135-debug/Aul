@@ -40,7 +40,17 @@ const TOPICS = [
     ["true", "If the Sun became a black hole of the same mass, Earth would be sucked in.", false, "Same mass at the same distance means the same pull. Earth's orbit wouldn't change."],
     ["pick", "How do astronomers usually detect a black hole?", ["By its effect on nearby stars and gas", "By the light from its surface", "By the sound it makes in space"], "The hole itself is dark, but what is around it gives it away."],
     ["fill", "Our own galaxy has a giant black hole at its ___.", ["centre", "outer edge", "north pole"], "It's called Sagittarius A* and has about four million times the Sun's mass."],
-    ["match", "Match each term to its meaning.", [["Event horizon", "Point of no return"], ["Supernova", "Exploding star"], ["Galaxy", "Billions of stars held together"]]] ] } ] },
+    ["match", "Match each term to its meaning.", [["Event horizon", "Point of no return"], ["Supernova", "Exploding star"], ["Galaxy", "Billions of stars held together"]]] ] },
+  { t: "Is anyone out there?", d: "The search for life beyond Earth", cards: [
+    ["Planets are everywhere", "The first planet found around a Sun-like star was announced in 1995. Astronomers have since confirmed thousands. Many were spotted when a planet crossed its star and dimmed the light a little.", ["flow", ["Steady starlight", "Planet crosses", "Light dips", "Planet found"]]],
+    ["Not too hot, not too cold", "The habitable zone is the range of distances where a planet could have liquid water on its surface. Being in it doesn't prove that there is life. Venus and Mars show how much else matters.", ["flow", ["Too hot", "Just right", "Too cold"]]],
+    ["The great silence", "Our galaxy has at least 100 billion stars, so where is everybody? This puzzle is called the Fermi paradox. Perhaps life is rare, or too far away, or we simply haven't looked for long.", ["big", "100 billion+", "stars in the Milky Way"]] ],
+    qs: [
+    ["pick", "How have many distant planets been discovered?", ["By a small dip in their star's light", "By landing probes on them", "By hearing radio messages"], "It's called the transit method."],
+    ["true", "Every planet in a habitable zone has life.", false, "It only means that liquid water could exist there. No life beyond Earth has been confirmed."],
+    ["fill", "\"Where is everybody?\" is the heart of the Fermi ___.", ["paradox", "equation", "telescope"], "It's named after the physicist Enrico Fermi."],
+    ["pick", "What does the habitable zone depend on most?", ["Distance from the star", "The number of moons", "The planet's colour"], "Brighter stars have habitable zones that are farther out."],
+    ["match", "Match each world to why it interests scientists.", [["Europa", "Ocean under its ice"], ["Mars", "Signs of ancient rivers"], ["Venus", "Runaway greenhouse heat"]]] ] } ] },
 
 { id: "mind", name: "The mind", tag: "Why you think, remember and decide the way you do", c: "#ff8fa8", on: "#1a1440", lessons: [
   { t: "Mental shortcuts", d: "The biases that quietly steer you", cards: [
@@ -72,7 +82,17 @@ const TOPICS = [
     ["true", "Research shows that every habit forms in 21 days.", false, "The 2009 study found a median of 66 days, with a very wide range."],
     ["pick", "You want to eat fewer biscuits. Which step uses friction?", ["Put them on a high shelf", "Promise yourself to be stronger", "Buy a nicer biscuit tin"], "A little extra effort interrupts the automatic action."],
     ["fill", "\"After I pour my coffee, I'll read one page.\" Here, the coffee is the ___.", ["cue", "reward", "action"], "Attaching a new habit to an existing one gives it a ready-made cue."],
-    ["pick", "In the 2009 study, what did missing a single day do?", ["Made little difference", "Reset progress to zero", "Doubled the time needed"], "One slip didn't noticeably harm the process. Just carry on the next day."] ] } ] },
+    ["pick", "In the 2009 study, what did missing a single day do?", ["Made little difference", "Reset progress to zero", "Doubled the time needed"], "One slip didn't noticeably harm the process. Just carry on the next day."] ] },
+  { t: "Understanding emotions", d: "What feelings are for", cards: [
+    ["Feelings are signals", "Emotions prepare you to act. Fear readies you to escape, anger to confront, and disgust to avoid something harmful. They aren't always right, but they're rarely pointless.", ["vs", ["Fear says", "Watch out, get safe"], ["Anger says", "This is unfair, act"]]],
+    ["Stress speeds you up", "When you sense a threat, adrenaline makes your heart race and your breathing quicken. In short bursts that can help you perform. Without recovery, stress wears you down.", ["flow", ["Threat", "Adrenaline", "Action", "Recovery"]]],
+    ["Name it, reframe it", "Putting a feeling into words can take some of the heat out of it. So can reappraisal, which means finding another way to see the event. Bottling feelings up tends to work less well.", ["vs", ["Suppressing", "Hides the feeling, keeps the strain"], ["Reappraising", "Changes how the event looks"]]] ],
+    qs: [
+    ["pick", "What is fear mainly useful for?", ["Avoiding danger", "Remembering names", "Digesting food"], "It focuses your attention and gets your body ready to move."],
+    ["fill", "The hormone that makes your heart race in a fright is ___.", ["adrenaline", "insulin", "melatonin"], "Melatonin is linked to sleep, and insulin to blood sugar."],
+    ["pick", "Which one is reappraisal?", ["\"This interview is a chance to practise\"", "\"I'm not nervous at all\"", "\"I won't think about it\""], "It changes the meaning of the event instead of denying the feeling."],
+    ["true", "All stress is harmful.", false, "Short bursts can sharpen you. Long stretches without recovery do the damage."],
+    ["order", "Put the stress response in order.", ["You sense a threat", "Adrenaline is released", "Your heart speeds up", "Your body calms down"], "The calming-down stage is the one that chronic stress cuts short."] ] } ] },
 
 { id: "money", name: "Money", tag: "Interest, inflation and risk without the jargon", c: "#ffc933", on: "#1a1440", lessons: [
   { t: "Compound interest", d: "How growth builds on growth", cards: [
@@ -104,7 +124,17 @@ const TOPICS = [
     ["match", "Match each investment to what it is.", [["Share", "A slice of ownership"], ["Bond", "A loan you make"], ["Index fund", "Small pieces of a market"]]],
     ["true", "Diversifying removes all risk.", false, "It cuts the risk from any single company, but whole markets can still fall."],
     ["fill", "Holding many different investments is called ___.", ["diversification", "speculation", "inflation"], "In plainer words: don't put all your eggs in one basket."],
-    ["pick", "Which one is the most diversified?", ["A fund tracking world markets", "Shares in five banks", "Your employer's shares"], "Five banks can all suffer from the same shock at once."] ] } ] },
+    ["pick", "Which one is the most diversified?", ["A fund tracking world markets", "Shares in five banks", "Your employer's shares"], "Five banks can all suffer from the same shock at once."] ] },
+  { t: "Supply and demand", d: "Where prices come from", cards: [
+    ["Two sides of a price", "Buyers usually want more of something when it's cheap. Sellers usually offer more when it's expensive. The price tends to settle where the two amounts match.", ["vs", ["Buyers", "Want more as the price falls"], ["Sellers", "Offer more as the price rises"]]],
+    ["What a shortage does", "If frost ruins the orange crop, there's less juice to go round. The price rises, some buyers switch to apple, and what's left goes to those willing to pay more.", ["flow", ["Bad harvest", "Less supply", "Higher price", "Fewer buyers"]]],
+    ["The cost you don't see", "Choosing one thing means giving up another. Economists call the best option you gave up the opportunity cost. An evening at work costs you an evening with friends.", ["vs", ["You choose", "A paid shift"], ["It costs you", "Your best other evening"]]] ],
+    qs: [
+    ["pick", "A product gets more popular but supply stays the same. What usually happens?", ["Its price rises", "Its price falls", "It disappears"], "More buyers are competing for the same amount."],
+    ["order", "Put these events in order.", ["Frost ruins oranges", "Supply falls", "Juice gets dearer", "Some buyers switch to apple"], "The higher price is what tells people to switch."],
+    ["fill", "The best alternative you give up is the ___ cost.", ["opportunity", "hidden", "fixed"], "It applies to time as well as money."],
+    ["true", "When prices rise, sellers usually want to offer less.", false, "Higher prices generally make it worth offering more."],
+    ["pick", "A government caps rents well below the market price. What do economists commonly expect?", ["A shortage of homes to rent", "Empty homes everywhere", "No change at all"], "More people want them at that price, while fewer are offered. How big the effect is depends on the design."] ] } ] },
 
 { id: "history", name: "World history", tag: "The turning points that made the present", c: "#ff7447", on: "#1a1440", lessons: [
   { t: "The first cities", d: "From wandering bands to city walls", cards: [
@@ -136,7 +166,17 @@ const TOPICS = [
     ["true", "James Watt invented the first steam engine.", false, "Thomas Newcomen's engine came decades earlier. Watt greatly improved on it."],
     ["fill", "Steam engines were mainly powered by ___.", ["coal", "petrol", "electricity"], "Coal was plentiful in Britain and packed with energy."],
     ["order", "Put these in order, earliest first.", ["Newcomen's steam engine", "Watt's improved engine", "First intercity passenger railway", "Electric light bulbs on sale"], "Roughly 1712, the 1770s, 1830 and around 1880."],
-    ["pick", "What helped improve factory conditions?", ["Unions and new laws", "Steam engines getting quieter", "The end of the coal trade"], "Britain's Factory Acts, for example, limited children's working hours step by step."] ] } ] },
+    ["pick", "What helped improve factory conditions?", ["Unions and new laws", "Steam engines getting quieter", "The end of the coal trade"], "Britain's Factory Acts, for example, limited children's working hours step by step."] ] },
+  { t: "The Cold War", d: "Four decades on the brink", cards: [
+    ["Allies turned rivals", "After 1945 the United States and the Soviet Union emerged as superpowers with opposing systems. Europe split into two blocs, and Germany into two states.", ["vs", ["United States", "Capitalism, elections, NATO"], ["Soviet Union", "Communism, one party, Warsaw Pact"]]],
+    ["Why it stayed cold", "Both sides had enough nuclear weapons to destroy each other, which made direct war too risky. They competed through spies, space and wars in other countries, such as Korea and Vietnam.", ["big", "13 days", "the Cuban Missile Crisis, October 1962"]],
+    ["The wall comes down", "The Berlin Wall went up in 1961 to stop East Germans leaving. It opened in November 1989 amid mass protests across the Eastern bloc. The Soviet Union dissolved in December 1991.", ["flow", ["1961 Wall built", "1989 Wall opens", "1991 USSR ends"]]] ],
+    qs: [
+    ["pick", "Which two superpowers led the Cold War?", ["The US and the Soviet Union", "Britain and Germany", "China and Japan"], "They had been allies against Nazi Germany."],
+    ["pick", "Why did they avoid fighting each other directly?", ["Nuclear war could destroy both", "They had no armies", "The UN had banned it"], "The idea is known as mutually assured destruction."],
+    ["fill", "The Berlin Wall opened in ___.", ["1989", "1961", "1945"], "It had divided the city for 28 years."],
+    ["order", "Put these events in order.", ["Second World War ends", "Berlin Wall is built", "Cuban Missile Crisis", "Soviet Union dissolves"], "1945, 1961, 1962 and 1991."],
+    ["true", "Nobody died in fighting during the Cold War.", false, "Millions died in connected wars, including those in Korea, Vietnam and Afghanistan."] ] } ] },
 
 { id: "body", name: "The human body", tag: "The machinery that keeps you going", c: "#b3174a", on: "#ffffff", lessons: [
   { t: "Heart and blood", d: "Your delivery network", cards: [
@@ -168,7 +208,17 @@ const TOPICS = [
     ["pick", "Which cells make antibodies?", ["B cells", "Red blood cells", "Nerve cells"], "Each B cell makes antibodies of one specific shape."],
     ["fill", "Vaccines work by creating immune ___.", ["memory", "barriers", "acid"], "Memory cells let your body respond faster next time."],
     ["true", "Antibiotics cure the common cold.", false, "Colds are caused by viruses. Antibiotics act on bacteria."],
-    ["pick", "Why does a cut turn red and swell?", ["Immune cells and fluid rush in", "The skin is dying", "Oxygen is leaking out"], "Swelling is part of the fast response, not a fault in it."] ] } ] },
+    ["pick", "Why does a cut turn red and swell?", ["Immune cells and fluid rush in", "The skin is dying", "Oxygen is leaking out"], "Swelling is part of the fast response, not a fault in it."] ] },
+  { t: "Food into fuel", d: "The journey of your lunch", cards: [
+    ["It starts in the mouth", "Chewing breaks food up, and saliva starts to digest starch. Muscles then squeeze it down to your stomach, where acid and enzymes get to work on protein.", ["flow", ["Mouth", "Stomach", "Small intestine", "Large intestine"]]],
+    ["The small intestine does the most", "Most nutrients are absorbed here. Its lining is covered in tiny folds and finger-like bumps called villi, which give it a huge surface. It's called small only because it's narrow.", ["bars", [["Small intestine", 6, "about 6 m long"], ["Large intestine", 1.5, "about 1.5 m long"]]]],
+    ["You have trillions of helpers", "Trillions of bacteria live mostly in your large intestine. They break down fibre that you can't, and make some vitamins. A varied, fibre-rich diet helps to keep them well fed.", ["big", "Trillions", "of microbes in your gut"]] ],
+    qs: [
+    ["order", "Follow your food in order.", ["Mouth", "Stomach", "Small intestine", "Large intestine"], "The whole trip often takes a day or more."],
+    ["pick", "Where are most nutrients absorbed?", ["The small intestine", "The stomach", "The large intestine"], "The villi give it a very large area to absorb through."],
+    ["true", "All the bacteria in your gut are harmful.", false, "Most are harmless or helpful, and you'd do worse without them."],
+    ["fill", "Tiny finger-like bumps in the small intestine are called ___.", ["villi", "alveoli", "neurons"], "Alveoli are the air sacs in your lungs."],
+    ["match", "Match each nutrient to its main job.", [["Protein", "Build and repair"], ["Carbohydrate", "Ready energy"], ["Calcium", "Strong bones"]]] ] } ] },
 
 { id: "philosophy", name: "Philosophy", tag: "Big questions and better ways to ask them", c: "#7fd8cf", on: "#1a1440", lessons: [
   { t: "Asking like Socrates", d: "The power of a good question", cards: [
@@ -200,7 +250,17 @@ const TOPICS = [
     ["order", "Put the Stoic view of emotion in order.", ["Event", "Judgement", "Feeling"], "The middle step is the one you can work on."],
     ["fill", "Marcus Aurelius's private notes are known as the ___.", ["Meditations", "Republic", "Odyssey"], "He probably never meant them to be published."],
     ["true", "Being Stoic means having no feelings at all.", false, "Stoics aimed to avoid destructive passions, and they valued joy and care for others."],
-    ["pick", "Which modern practice drew on Stoic ideas?", ["Cognitive therapy", "Surgery", "Weather forecasting"], "It also examines the judgements that lie behind our feelings."] ] } ] },
+    ["pick", "Which modern practice drew on Stoic ideas?", ["Cognitive therapy", "Surgery", "Weather forecasting"], "It also examines the judgements that lie behind our feelings."] ] },
+  { t: "What can we know?", d: "Doubt, evidence and certainty", cards: [
+    ["Doubt everything", "In the 1600s, René Descartes tried to doubt all that he could, even his own senses. One thing survived: he was thinking, so he must exist. \"I think, therefore I am.\"", ["flow", ["Doubt everything", "I am doubting", "I am thinking", "I exist"]]],
+    ["Reason or experience?", "Rationalists such as Descartes trusted reason as the surest source of knowledge. Empiricists such as John Locke and David Hume said that our ideas come from experience.", ["vs", ["Rationalists", "Start from reason"], ["Empiricists", "Start from the senses"]]],
+    ["The turkey's mistake", "A turkey fed every morning expects food tomorrow too, until the holiday arrives. Hume pointed out that past patterns can't strictly prove what comes next. We rely on them anyway.", ["bars", [["Days it was fed", 364, "364"], ["Days it was not", 1, "1"]]]] ],
+    qs: [
+    ["fill", "\"I think, therefore I ___.\"", ["am", "know", "doubt"], "In Latin, it's cogito, ergo sum."],
+    ["pick", "Which claim would an empiricist favour?", ["Knowledge comes from experience", "Knowledge is all inborn", "Nothing exists"], "Locke compared the newborn mind to a blank sheet."],
+    ["pick", "What does the turkey story warn about?", ["Past patterns don't guarantee the future", "Farmers can't be trusted", "Birds can't count"], "This is known as the problem of induction."],
+    ["match", "Match each thinker to a school.", [["Descartes", "Rationalism"], ["Hume", "Empiricism"], ["Epictetus", "Stoicism"]]],
+    ["true", "Descartes ended up doubting that he existed.", false, "His own existence was the one thing he couldn't doubt."] ] } ] },
 
 { id: "physics", name: "Physics", tag: "The rules behind everything that moves", c: "#ffa02e", on: "#1a1440", lessons: [
   { t: "Newton's laws", d: "Three rules for motion", cards: [
@@ -232,7 +292,17 @@ const TOPICS = [
     ["true", "Time dilation has been measured with real clocks.", true, "Atomic clocks flown on aircraft matched the predictions."],
     ["fill", "Einstein described gravity as the curving of ___.", ["spacetime", "light bulbs", "magnetism"], "Mass tells spacetime how to curve, and that shapes how things move."],
     ["pick", "Which everyday technology has to correct for relativity?", ["Satellite navigation", "Microwave ovens", "Bicycles"], "Without corrections, position errors would build up by kilometres a day."],
-    ["order", "Put these ideas in order, earliest first.", ["Newton's law of gravity", "Special relativity", "General relativity"], "1687, 1905 and 1915."] ] } ] },
+    ["order", "Put these ideas in order, earliest first.", ["Newton's law of gravity", "Special relativity", "General relativity"], "1687, 1905 and 1915."] ] },
+  { t: "The quantum world", d: "How very small things behave", cards: [
+    ["Energy comes in packets", "At tiny scales, energy isn't smooth. Light is delivered in packets called photons. In an atom, electrons can have only certain energies, like standing on stairs instead of a ramp.", ["vs", ["Everyday world", "A smooth ramp"], ["Quantum world", "Steps, with nothing between"]]],
+    ["Wave and particle", "Fire electrons one at a time at two narrow slits. Each lands as a single dot, yet over time the dots build up a wave pattern. They fit neither everyday picture completely.", ["flow", ["Single electrons", "Two slits", "Separate dots", "Wave pattern"]]],
+    ["Nature sets a limit", "Heisenberg's uncertainty principle says that you can't pin down both a particle's exact position and its exact momentum. Better instruments won't help. It's built into nature.", ["vs", ["Position sharper", "Momentum fuzzier"], ["Momentum sharper", "Position fuzzier"]]] ],
+    qs: [
+    ["fill", "A packet of light is called a ___.", ["photon", "proton", "neutron"], "Protons and neutrons are found in the nucleus of an atom."],
+    ["pick", "What builds up when many single electrons pass through two slits?", ["A wave pattern", "One bright spot", "Nothing at all"], "Each electron lands in one place, but the overall pattern is wave-like."],
+    ["true", "Better instruments will one day beat the uncertainty principle.", false, "The limit is in nature itself, not in the equipment."],
+    ["pick", "Which technology depends on quantum physics?", ["Lasers", "Bicycles", "Windmills"], "So do transistors, LEDs and MRI scanners."],
+    ["true", "Electrons in an atom can have any energy at all.", false, "Only certain levels are allowed, which is why each element glows in its own colours."] ] } ] },
 
 { id: "art", name: "Art", tag: "How to look, and what artists were up to", c: "#3348e0", on: "#ffffff", lessons: [
   { t: "Learning to look", d: "What to notice in any picture", cards: [
@@ -264,7 +334,17 @@ const TOPICS = [
     ["fill", "Showing several viewpoints at once is typical of ___.", ["Cubism", "Impressionism", "the Renaissance"], "Picasso and Braque developed it together."],
     ["pick", "What question did Duchamp's Fountain raise?", ["Can an idea make something art?", "How should fountains be built?", "Which colours look best together?"], "He made nothing by hand. Choosing the object was the point."],
     ["order", "Put these in order, earliest first.", ["Linear perspective", "Impressionism", "Cubism", "Duchamp's Fountain"], "Early 1400s, 1870s, about 1907 and 1917."],
-    ["true", "Cubism grew only from European traditions.", false, "African sculpture was an important influence on Picasso."] ] } ] },
+    ["true", "Cubism grew only from European traditions.", false, "African sculpture was an important influence on Picasso."] ] },
+  { t: "The Renaissance", d: "When Europe looked at art afresh", cards: [
+    ["A rebirth", "Renaissance means rebirth. From the 1300s to the 1500s, first in Italian cities such as Florence, artists and scholars turned back to ancient Greece and Rome for ideas.", ["flow", ["Ancient ideas", "Florence", "The rest of Europe"]]],
+    ["Someone had to pay", "Great art was usually ordered by someone. Wealthy families such as the Medici, along with the Church and guilds, paid for it to show their faith, taste and power.", ["vs", ["Patron", "Chooses the subject and pays"], ["Artist", "Runs a workshop and delivers"]]],
+    ["Three famous names", "Leonardo softened edges into smoky shadow, a method called sfumato. Michelangelo carved David and painted the Sistine Chapel ceiling. Raphael was admired for calm, balanced scenes.", ["big", "4 years", "to paint the Sistine Chapel ceiling, 1508 to 1512"]] ],
+    qs: [
+    ["fill", "The word Renaissance means ___.", ["rebirth", "revolution", "religion"], "What was reborn was interest in the ancient world."],
+    ["pick", "Who were the Medici?", ["A powerful family that funded art", "A group of rebel painters", "Makers of fine brushes"], "Their fortune came largely from banking in Florence."],
+    ["match", "Match each work to its artist.", [["Mona Lisa", "Leonardo"], ["David", "Michelangelo"], ["The School of Athens", "Raphael"]]],
+    ["pick", "What is sfumato?", ["Soft, smoky blending of tones", "Painting on wet plaster", "Carving in marble"], "Look at the corners of the Mona Lisa's mouth. Painting on wet plaster is fresco."],
+    ["true", "Renaissance artists usually painted whatever they liked, then looked for a buyer.", false, "Major works were mostly commissioned, often with a detailed contract."] ] } ] },
 
 { id: "computers", name: "Computers", tag: "What's going on behind the screen", c: "#8ccaff", on: "#1a1440", lessons: [
   { t: "Ones and zeros", d: "How everything becomes numbers", cards: [
@@ -296,7 +376,17 @@ const TOPICS = [
     ["order", "Put the training loop in order.", ["Guess", "Measure the error", "Adjust the settings", "Try again"], "Each pass makes the network very slightly better."],
     ["true", "If an AI sounds confident, its answer is correct.", false, "Confident wording comes from its training. Check facts that matter."],
     ["pick", "A hiring AI learns from biased past decisions. What's likely?", ["It repeats the bias", "It corrects the bias by itself", "It refuses to run"], "Models tend to reproduce the patterns in their data."],
-    ["fill", "Language models are trained to predict the next piece of ___.", ["text", "weather", "hardware"], "Those pieces are called tokens, and are often parts of words."] ] } ] },
+    ["fill", "Language models are trained to predict the next piece of ___.", ["text", "weather", "hardware"], "Those pieces are called tokens, and are often parts of words."] ] },
+  { t: "Staying safe online", d: "How attacks work, and what stops them", cards: [
+    ["Most attacks target people", "Phishing messages pretend to be your bank, your boss or a delivery company. They create urgency so that you click before you think. Slow down, and go to the real site yourself.", ["flow", ["Urgent message", "Fake link", "Stolen password"]]],
+    ["Long and different", "Length makes passwords hard to guess, and using each one only once stops one leak opening every door. A password manager remembers them so that you don't have to.", ["vs", ["Weak", "Short and reused everywhere"], ["Strong", "Long, random and unique"]]],
+    ["Scrambled in transit", "Encryption scrambles data so that only someone with the right key can read it. The s in https means your link to a site is encrypted. It doesn't mean that the site is honest.", ["flow", ["Your message", "Scrambled", "Unlocked with a key"]]] ],
+    qs: [
+    ["pick", "\"Your account closes in one hour! Click here.\" What's the safest move?", ["Open the real site yourself", "Click quickly, just in case", "Reply with your password"], "Urgency is a classic phishing trick."],
+    ["pick", "Why shouldn't you reuse a password?", ["One leak exposes all your accounts", "Sites don't allow it", "It wears out"], "Attackers try leaked passwords on lots of other sites."],
+    ["true", "A site with https is always trustworthy.", false, "It only means that the connection is encrypted. Scam sites can have it too."],
+    ["fill", "A code from your phone as well as a password is ___ authentication.", ["two-factor", "double-click", "open-source"], "A thief then needs more than just your password."],
+    ["match", "Match each term to its meaning.", [["Phishing", "Tricking you with fake messages"], ["Encryption", "Scrambling data with a key"], ["Malware", "Software meant to harm"]]] ] } ] },
 
 { id: "earth", name: "Planet Earth", tag: "Moving continents, living forests, changing climate", c: "#1f6b45", on: "#ffffff", lessons: [
   { t: "Moving continents", d: "The ground isn't as still as it seems", cards: [
@@ -328,6 +418,208 @@ const TOPICS = [
     ["pick", "What is the main reason CO₂ has risen since 1750?", ["Burning fossil fuels", "Volcanoes", "More people breathing"], "Volcanoes release only about 1% as much as people do."],
     ["true", "A cold winter proves that the climate isn't warming.", false, "Climate is the long-run average, and single seasons vary a lot."],
     ["fill", "Climate describes weather patterns over ___.", ["decades", "days", "hours"], "Scientists commonly average over 30 years."],
-    ["true", "Without any greenhouse effect, Earth would be freezing.", true, "It would average about -18 °C. The problem is the extra we've added."] ] } ] }
+    ["true", "Without any greenhouse effect, Earth would be freezing.", true, "It would average about -18 °C. The problem is the extra we've added."] ] },
+  { t: "The deep ocean", d: "The biggest habitat on the planet", cards: [
+    ["A mostly blue planet", "Ocean covers about 71% of Earth's surface and holds about 97% of its water. Its average depth is around 3.7 km. We have better maps of Mars than of much of the sea floor.", ["bars", [["Ocean", 71, "71%"], ["Land", 29, "29%"]]]],
+    ["Light runs out quickly", "Below about 200 metres there's too little sunlight for photosynthesis. Below 1,000 metres it is completely dark, apart from animals that make their own light.", ["flow", ["Sunlit, to 200 m", "Twilight, to 1,000 m", "Total darkness"]]],
+    ["Life without the Sun", "In 1977, scientists found crowds of animals around hot springs on the sea floor. Bacteria there live on chemicals, not sunlight, and feed the whole community.", ["vs", ["At the surface", "Food chains start with sunlight"], ["At deep vents", "Food chains start with chemicals"]]] ],
+    qs: [
+    ["fill", "Ocean covers about ___ of Earth's surface.", ["71%", "50%", "90%"], "It also holds about 97% of all the water on Earth."],
+    ["order", "Put these ocean zones in order, from the surface down.", ["Sunlit zone", "Twilight zone", "Midnight zone", "Deep trenches"], "The deepest known point, in the Mariana Trench, is nearly 11 km down."],
+    ["pick", "What powers life at deep-sea vents?", ["Chemicals from the vents", "Moonlight", "Warm sunlight"], "Bacteria turn them into food in a process called chemosynthesis."],
+    ["true", "Seaweed grows well 2,000 metres down.", false, "It needs sunlight for photosynthesis, and there is none at that depth."],
+    ["pick", "Why do many deep-sea animals glow?", ["To find food, mates or safety", "To keep warm", "To help divers see them"], "Making light this way is called bioluminescence."] ] } ] },
+
+{ id: "music", name: "Music", tag: "Why some sounds move you, and how songs are built", c: "#6b2fb3", on: "#ffffff", lessons: [
+  { t: "What sound is", d: "From a plucked string to your ear", cards: [
+    ["Sound is moving air", "A plucked string shakes back and forth. That squeezes and stretches the air around it, sending a wave to your ear. With no air or other material to travel through, there's no sound.", ["flow", ["String shakes", "Air waves", "Eardrum", "Brain"]]],
+    ["Pitch and loudness", "Faster vibrations sound higher. Bigger vibrations sound louder. Pitch is measured in hertz, which means vibrations per second. Many orchestras tune to an A at 440 hertz.", ["vs", ["Pitch", "How fast it vibrates"], ["Loudness", "How strongly it vibrates"]]],
+    ["Why a violin isn't a flute", "Play the same note on two instruments and you can still tell them apart. Each adds its own mix of quieter, higher tones called overtones. That gives it its timbre, or tone colour.", ["bars", [["Main note", 100, "loudest"], ["Overtone", 50, "quieter"], ["Overtone", 25, "quieter still"]]]] ],
+    qs: [
+    ["true", "You could hear an explosion while floating in empty space.", false, "Sound needs something to travel through, and space is almost empty."],
+    ["pick", "What makes a note sound higher?", ["Faster vibrations", "Bigger vibrations", "Longer echoes"], "Bigger vibrations make it louder, not higher."],
+    ["fill", "The tone colour that sets instruments apart is called ___.", ["timbre", "tempo", "treble"], "It comes largely from the mix of overtones."],
+    ["pick", "What happens when you shorten a guitar string by pressing it down?", ["The note gets higher", "The note gets lower", "The note stays the same"], "A shorter string vibrates faster."],
+    ["order", "Follow a sound in order.", ["String vibrates", "Air carries a wave", "Eardrum moves", "Brain hears a note"], "Three tiny bones in your ear pass the movement on from the eardrum."] ] },
+  { t: "Rhythm, melody, harmony", d: "The three building blocks", cards: [
+    ["Rhythm: when", "The beat is the steady pulse that you tap your foot to. Rhythm is the pattern of long and short sounds laid over it. Tempo is how fast the beat goes.", ["flow", ["Beat", "Tempo", "Rhythm"]]],
+    ["Melody: the tune", "A melody is a line of notes that you hear as one shape. It's usually the part you hum afterwards. Small steps sound smooth, and big leaps grab attention.", ["vs", ["Small steps", "Smooth and easy to sing"], ["Big leaps", "Dramatic and memorable"]]],
+    ["Harmony: together", "Harmony is what you get when notes sound at the same time. Three or more make a chord. In Western music, major chords are often heard as bright and minor ones as sad.", ["vs", ["Major", "Often heard as bright"], ["Minor", "Often heard as sad"]]] ],
+    qs: [
+    ["fill", "The speed of the beat is called the ___.", ["tempo", "pitch", "chord"], "It's often given in beats per minute."],
+    ["pick", "Which part of a song do you usually hum?", ["The melody", "The tempo", "The harmony"], "It's the line your ear follows."],
+    ["match", "Match each word to its meaning.", [["Beat", "Steady pulse"], ["Melody", "The tune you hum"], ["Chord", "Notes sounded together"]]],
+    ["true", "Everyone in the world hears minor chords as sad.", false, "The link is common in Western music, but depends a lot on what you grew up hearing."],
+    ["pick", "A singer adds notes above the tune at the same moment. What have they added?", ["Harmony", "Rhythm", "Tempo"], "Different notes sounding together make harmony."] ] },
+  { t: "Where pop came from", d: "Blues, jazz, rock and hip-hop", cards: [
+    ["The blues", "The blues grew out of African American communities in the southern US in the late 1800s. It drew on work songs and spirituals, and its shapes run through most popular music since.", ["flow", ["Work songs", "Blues", "Rock and roll"]]],
+    ["Jazz makes it up live", "Jazz took shape in New Orleans in the early 1900s. At its heart is improvisation, which means inventing music on the spot over a shared set of chords.", ["vs", ["Agreed", "The chords and the form"], ["Improvised", "The solo on top"]]],
+    ["Hip-hop from the Bronx", "In 1970s New York, DJs such as Kool Herc used two copies of a record to stretch out the drum break for dancers. Rapping over those beats grew into a worldwide style.", ["big", "1973", "Kool Herc's party in the Bronx"]] ],
+    qs: [
+    ["order", "Put these styles in order of when they emerged.", ["Blues", "Jazz", "Rock and roll", "Hip-hop"], "Late 1800s, early 1900s, 1950s and 1970s. The edges are blurry."],
+    ["fill", "Inventing music on the spot is called ___.", ["improvisation", "orchestration", "notation"], "It's central to jazz, but found in music all over the world."],
+    ["pick", "What did early hip-hop DJs stretch out for dancers?", ["The drum break", "The final chorus", "The guitar solo"], "Switching between two copies of a record kept the break going."],
+    ["match", "Match each style to a birthplace.", [["Jazz", "New Orleans"], ["Hip-hop", "The Bronx"], ["Reggae", "Jamaica"]]],
+    ["true", "The blues had a big influence on rock and roll.", true, "Early rock and roll borrowed its chord patterns and singing style."] ] } ] },
+
+{ id: "language", name: "Language", tag: "How words work, spread and change", c: "#ffb7a1", on: "#1a1440", lessons: [
+  { t: "How we got words", d: "The human talent for talking", cards: [
+    ["Endless sentences", "Many animals signal danger or food. Human language goes further. We combine a limited set of words by rules to say things that no one has ever said before.", ["vs", ["Animal calls", "A fairly fixed set of messages"], ["Human language", "Endless new sentences"]]],
+    ["Children just pick it up", "Babies start with babble, then reach single words at around one year. No one drills them in grammar. They work out patterns, which is why they say \"goed\" before \"went\".", ["flow", ["Babble", "First words", "Two words", "Sentences"]]],
+    ["Signs are languages too", "Sign languages have their own grammar and vocabulary, and arose naturally in deaf communities. They aren't spoken words on the hands. British and American Sign Language are quite different.", ["big", "7,000", "languages alive today, roughly"]] ],
+    qs: [
+    ["pick", "What makes human language so flexible?", ["Combining words by rules", "Having loud voices", "Knowing every word"], "A limited set of parts gives endless combinations."],
+    ["pick", "A child says \"I goed\". What does that show?", ["They've learned a rule", "They're copying adults", "They aren't paying attention"], "Adults don't say it, so the child must be applying the -ed rule."],
+    ["true", "There's one sign language used all over the world.", false, "There are well over a hundred, each with its own history."],
+    ["order", "Put a child's progress in order.", ["Babbling", "Single words", "Two-word phrases", "Full sentences"], "The timing varies, but the order is similar across languages."],
+    ["fill", "The rules for combining words are called ___.", ["grammar", "accent", "spelling"], "Every language has them, including those never written down."] ] },
+  { t: "Language families", d: "Why some words look related", cards: [
+    ["Cousins on a tree", "Languages change over generations. When speakers split up, one language can become several. Latin turned into Spanish, French, Italian, Portuguese and Romanian, among others.", ["flow", ["Latin", "Local speech", "Spanish, French, Italian"]]],
+    ["A shared ancestor", "English, Hindi, Greek, Russian and Persian all belong to the Indo-European family. Their common ancestor was spoken thousands of years ago. Nobody wrote it down, so linguists rebuild it by comparison.", ["vs", ["English", "mother, night"], ["German", "Mutter, Nacht"]]],
+    ["English is a mixture", "At its core, English is Germanic. After the Norman conquest of 1066, thousands of French words poured in. That's why the animal is a cow, but the meat is beef.", ["vs", ["From Old English", "cow, pig, sheep"], ["From French", "beef, pork, mutton"]]] ],
+    qs: [
+    ["pick", "Which language did Spanish and Italian grow from?", ["Latin", "Greek", "German"], "They're called Romance languages, after Rome."],
+    ["fill", "Many French words entered English after the year ___.", ["1066", "1492", "1789"], "That was when William of Normandy conquered England."],
+    ["true", "English and Hindi are distant relatives.", true, "Both belong to the Indo-European family."],
+    ["match", "Match each English word to its German cousin.", [["Water", "Wasser"], ["Night", "Nacht"], ["Book", "Buch"]]],
+    ["pick", "How do linguists study a language that was never written down?", ["By comparing its descendants", "By listening to recordings", "By guessing at random"], "Regular patterns between related languages point back to earlier forms."] ] },
+  { t: "Words that change", d: "Why language never stands still", cards: [
+    ["Meanings drift", "\"Nice\" once meant foolish or ignorant. \"Awful\" could mean full of awe. Words shift a little with each generation, and in time can end up somewhere quite different.", ["flow", ["Foolish", "Fussy", "Precise", "Pleasant"]]],
+    ["Words travel", "Languages borrow all the time. English took algebra from Arabic, tsunami from Japanese and chocolate, through Spanish, from Nahuatl in Mexico.", ["vs", ["Algebra", "From Arabic"], ["Tsunami", "From Japanese"]]],
+    ["Is it getting worse?", "People have complained about declining language for centuries. Linguists mostly describe how people speak, rather than judge it. Dialects have consistent rules of their own.", ["vs", ["Prescribing", "How you should speak"], ["Describing", "How people do speak"]]] ],
+    qs: [
+    ["pick", "What did \"nice\" once mean?", ["Foolish", "Beautiful", "New"], "It comes from a Latin word for \"ignorant\"."],
+    ["match", "Match each word to the language it came from.", [["Algebra", "Arabic"], ["Tsunami", "Japanese"], ["Chocolate", "Nahuatl"]]],
+    ["true", "Dialects are just standard speech with mistakes.", false, "They follow regular rules. The standard form is one variety that gained prestige."],
+    ["fill", "Studying how people really speak is called a ___ approach.", ["descriptive", "corrective", "creative"], "Prescriptive rules say how people ought to speak."],
+    ["pick", "Which languages change over time?", ["All living languages", "Only unwritten ones", "Only English"], "Writing may slow some changes, but it doesn't stop them."] ] } ] },
+
+{ id: "maths", name: "Maths", tag: "Beautiful ideas, with no homework", c: "#18305f", on: "#ffffff", lessons: [
+  { t: "Zero and infinity", d: "Two ideas that changed counting", cards: [
+    ["Nothing took a while", "Early number systems managed without a true zero. In India, by the 7th century, Brahmagupta had set out rules for calculating with it. The idea spread through the Islamic world to Europe.", ["flow", ["India", "Islamic world", "Europe"]]],
+    ["Zero holds the place", "In 205, the zero shows that there are no tens. Without it, 205 and 25 could look the same. Ten symbols are now enough to write a number of any size.", ["vs", ["With zero", "205"], ["Without it", "2 5, or is it 25?"]]],
+    ["Infinity isn't a number", "However high you count, you can always add one. Infinity describes that endlessness. In the 1870s Georg Cantor showed that some infinities are bigger than others.", ["big", "∞", "always one more"]] ],
+    qs: [
+    ["pick", "Who set out early rules for calculating with zero?", ["Brahmagupta", "Euclid", "Isaac Newton"], "He wrote them in India in the year 628."],
+    ["fill", "In 307, the zero shows that there are no ___.", ["tens", "ones", "hundreds"], "It keeps the 3 in the hundreds place."],
+    ["true", "There's a largest whole number.", false, "Whatever number you name, you can add one."],
+    ["pick", "What did Cantor show?", ["Some infinities are larger than others", "Infinity equals zero", "Counting must end"], "There are more points on a line than there are whole numbers."],
+    ["pick", "What is any number multiplied by zero?", ["Zero", "The same number", "Infinity"], "Zero groups of anything is nothing."] ] },
+  { t: "Chance", d: "Why your gut is bad at probability", cards: [
+    ["Coins have no memory", "After five heads in a row, a fair coin is still 50-50. Expecting tails because it's \"due\" is called the gambler's fallacy. Each toss starts fresh.", ["bars", [["Heads next", 50, "50%"], ["Tails next", 50, "50%"]]]],
+    ["Shared birthdays", "How many people do you need for an even chance that two share a birthday? Just 23. That's because 23 people make 253 different pairs.", ["big", "23", "people for a better than 50% chance"]],
+    ["Rare things and tests", "Say 1 person in 1,000 has a disease, and a test wrongly flags 5% of healthy people. In a crowd of 1,000, about 50 healthy people test positive, against 1 who is ill.", ["bars", [["False alarms", 50, "about 50"], ["Truly ill", 1, "1"]]]] ],
+    qs: [
+    ["pick", "A fair coin lands heads five times running. What's the chance of tails next?", ["50%", "More than 50%", "Less than 50%"], "The coin doesn't know what came before."],
+    ["pick", "Why are shared birthdays so likely?", ["There are many possible pairs", "Most people are born in May", "Birthdays aren't random"], "With 23 people there are 253 pairs to check."],
+    ["true", "A positive result on a good test always means you probably have the disease.", false, "If the disease is rare, false alarms can far outnumber true cases."],
+    ["fill", "Two dice are most likely to add up to ___.", ["seven", "two", "twelve"], "Six of the 36 combinations make seven."],
+    ["order", "Put these in order, most likely first.", ["Heads on one coin", "A six on one die", "Two heads and a six", "A double six"], "1 in 2, 1 in 6, 1 in 24 and 1 in 36."] ] },
+  { t: "Lying with numbers", d: "How to read statistics carefully", cards: [
+    ["Which average?", "Nine people earn 30,000 and one earns a million. The mean is 127,000, though nobody earns anything like it. The median, or middle value, is 30,000.", ["bars", [["Mean", 127, "127,000"], ["Median", 30, "30,000"]]]],
+    ["Together isn't because", "Ice cream sales and drownings rise in the same months. Ice cream isn't to blame. Hot weather drives both. Correlation is a clue, not proof of a cause.", ["flow", ["Hot weather", "More swimming", "More drownings"]]],
+    ["Watch the baseline", "\"Doubles your risk!\" sounds scary. But going from 1 in 10,000 to 2 in 10,000 is one extra case in 10,000. Always ask: double what?", ["vs", ["Relative", "Risk up 100%"], ["Absolute", "1 extra case in 10,000"]]] ],
+    qs: [
+    ["pick", "A billionaire walks into a café. What shoots up?", ["The mean wealth", "The median wealth", "Both equally"], "One extreme value drags the mean, but barely moves the middle."],
+    ["true", "If two things rise together, one must cause the other.", false, "A third factor may drive both, or it may be coincidence."],
+    ["fill", "The middle value in an ordered list is the ___.", ["median", "mean", "mode"], "The mode is the most common value."],
+    ["pick", "\"Risk doubles\" in a headline. What should you ask first?", ["What was the risk to begin with?", "Who took the photo?", "Is the number even?"], "Double a tiny risk is often still tiny."],
+    ["pick", "Which is the likeliest reason that children with bigger feet read better?", ["They're older", "Feet help reading", "Reading grows feet"], "Age drives both, so it's a hidden third factor."] ] } ] },
+
+{ id: "chemistry", name: "Chemistry", tag: "What everything is made of, and how it changes", c: "#d8e34a", on: "#1a1440", lessons: [
+  { t: "Atoms", d: "The building blocks of stuff", cards: [
+    ["Mostly empty", "An atom has a tiny, heavy nucleus surrounded by electrons. If the atom were the size of a stadium, the nucleus would be about the size of a pea.", ["vs", ["Nucleus", "Protons and neutrons, nearly all the mass"], ["Around it", "Electrons, nearly all the space"]]],
+    ["Protons decide", "The number of protons tells you which element you have. One proton makes hydrogen, six make carbon and 79 make gold. Change that number and it's a different element.", ["bars", [["Hydrogen", 1, "1 proton"], ["Carbon", 6, "6 protons"], ["Gold", 79, "79 protons"]]]],
+    ["A table with a pattern", "In 1869 Dmitri Mendeleev arranged the elements so that similar ones lined up. He left gaps for elements not yet found, and several turned up with nearly the properties that he'd predicted.", ["big", "118", "elements known today"]] ],
+    qs: [
+    ["pick", "Where is nearly all of an atom's mass?", ["In the nucleus", "In the electrons", "Spread evenly"], "A proton is about 1,800 times heavier than an electron."],
+    ["fill", "An element is defined by its number of ___.", ["protons", "neutrons", "electrons"], "The other two can vary without changing which element it is."],
+    ["pick", "Why did Mendeleev leave gaps in his table?", ["For elements not yet discovered", "He ran out of space", "To make it look neat"], "Gallium and germanium later filled two of them."],
+    ["true", "Atoms are mostly empty space.", true, "Solid things feel solid because electrons in neighbouring atoms push each other away."],
+    ["match", "Match each symbol to its element.", [["Fe", "Iron"], ["Na", "Sodium"], ["Au", "Gold"]]] ] },
+  { t: "Bonds and reactions", d: "How atoms team up", cards: [
+    ["Give or share", "Atoms bond through their outer electrons. In table salt, sodium gives an electron to chlorine and the two attract each other. In water, hydrogen and oxygen share electrons.", ["vs", ["Ionic, as in salt", "Electrons handed over"], ["Covalent, as in water", "Electrons shared"]]],
+    ["Same atoms, new partners", "A chemical reaction rearranges atoms. None are made or lost. When natural gas burns, methane and oxygen become carbon dioxide and water, and heat is released.", ["flow", ["Methane + oxygen", "Bonds rearrange", "CO₂ + water + heat"]]],
+    ["Catalysts lend a hand", "A catalyst speeds a reaction up without being used up. Your body runs on them. Enzymes help you digest food and copy DNA far faster than would happen otherwise.", ["bars", [["Without a catalyst", 100, "slow"], ["With one", 8, "much quicker"]]]] ],
+    qs: [
+    ["fill", "When atoms share electrons, the bond is ___.", ["covalent", "ionic", "magnetic"], "Ionic bonds come from handing electrons over."],
+    ["true", "Burning wood destroys its atoms.", false, "They end up in ash, smoke, water vapour and carbon dioxide."],
+    ["pick", "What is an enzyme?", ["A natural catalyst", "A type of metal", "A kind of atom"], "Most are proteins, each suited to a particular job."],
+    ["pick", "Which of these is a chemical change?", ["Iron rusting", "Ice melting", "Sugar dissolving"], "Rust is a new substance. Melted ice is still water, and dissolved sugar is still sugar."],
+    ["pick", "What happens to a catalyst in a reaction?", ["It isn't used up", "It turns into heat", "It becomes the product"], "The same catalyst can help again and again."] ] },
+  { t: "Kitchen chemistry", d: "The science in your cooking", cards: [
+    ["Why toast tastes so good", "Above about 140 °C, sugars and proteins react to make hundreds of flavours and a brown crust. It's called the Maillard reaction. Boiled food stays too cool for it, so it doesn't brown.", ["bars", [["Boiling water", 100, "100 °C"], ["Browning starts", 140, "about 140 °C"]]]],
+    ["Oil and water", "Oil and water won't stay mixed by themselves. Egg yolk has molecules with one end that likes water and another that likes fat, so it holds them together. That's mayonnaise.", ["flow", ["Oil", "Egg yolk", "Water"]]],
+    ["Acids and bases", "The pH scale runs from acid to basic, with pure water in the middle at 7. Each step is a tenfold change. Lemon juice is acidic, and baking soda is mildly basic. Mix them and they fizz.", ["bars", [["Lemon juice", 2, "pH 2"], ["Pure water", 7, "pH 7"], ["Baking soda in water", 8.3, "about pH 8"]]]] ],
+    qs: [
+    ["pick", "Why doesn't boiled meat go brown and crusty?", ["Water keeps it too cool", "It has no protein", "Salt prevents it"], "Water boils at 100 °C, well below the temperature for quick browning."],
+    ["fill", "The browning of toast is the ___ reaction.", ["Maillard", "nuclear", "Fermi"], "It's named after the French chemist Louis-Camille Maillard."],
+    ["pick", "What does egg yolk do in mayonnaise?", ["Holds oil and water together", "Makes it acidic", "Cooks the oil"], "It's an emulsifier."],
+    ["true", "A liquid with pH 3 is ten times more acidic than one with pH 4.", true, "Each step on the scale is a factor of ten."],
+    ["order", "Put these in order, most acidic first.", ["Lemon juice", "Black coffee", "Pure water", "Household bleach"], "Roughly pH 2, 5, 7 and 12."] ] } ] },
+
+{ id: "animals", name: "Animals", tag: "Clever, strange and surprising ways to be alive", c: "#0f6f7c", on: "#ffffff", lessons: [
+  { t: "Animal minds", d: "How clever are other creatures?", cards: [
+    ["Tools aren't just for us", "In 1960 Jane Goodall saw chimpanzees strip twigs to fish for termites. Until then, making tools was widely thought to be uniquely human. New Caledonian crows shape hooks from twigs.", ["flow", ["Pick a twig", "Strip the leaves", "Fish for termites"]]],
+    ["A different kind of brain", "Octopuses can open jars and solve mazes. About two thirds of their nerve cells are in their arms, so each arm can do a lot by itself. Our last shared ancestor was probably a simple worm-like animal.", ["bars", [["In the arms", 67, "about two thirds"], ["In the head", 33, "about one third"]]]],
+    ["Dancing directions", "A honeybee that finds flowers does a waggle dance in the hive. The angle shows the direction relative to the Sun. The length of the waggle shows how far to fly.", ["vs", ["Angle of dance", "Which way to fly"], ["Length of waggle", "How far to fly"]]] ],
+    qs: [
+    ["pick", "What did Jane Goodall see chimpanzees do?", ["Make and use tools", "Build boats", "Plant crops"], "They stripped twigs to pull termites from their mounds."],
+    ["fill", "Most of an octopus's nerve cells are in its ___.", ["arms", "eyes", "hearts"], "It has three hearts, too."],
+    ["pick", "What does the angle of a bee's waggle dance show?", ["The direction of the food", "The type of flower", "The time of day"], "The angle is measured against the Sun's position."],
+    ["true", "Only mammals use tools.", false, "Crows do, and some octopuses carry coconut shells for shelter."],
+    ["match", "Match each animal to its skill.", [["Honeybee", "Waggle dance"], ["Crow", "Hooked twig tools"], ["Bat", "Seeing with sound"]]] ] },
+  { t: "Extreme survivors", d: "Life at the limits", cards: [
+    ["Nearly indestructible", "Tardigrades are about half a millimetre long. When their home dries out, they curl up and almost shut down. In that state, some have survived the vacuum of space.", ["flow", ["Active", "Dries out", "Dormant", "Water returns"]]],
+    ["Antifreeze in the blood", "Many Antarctic fish have proteins that stop ice crystals growing in their blood. In Alaska, wood frogs survive with much of their body water frozen, then thaw out in spring.", ["vs", ["Antarctic fish", "Stop ice from growing"], ["Wood frog", "Freezes, then thaws"]]],
+    ["Built for thirst", "A camel's hump stores fat, not water. Camels cope by losing little water, letting their temperature rise by day and drinking around 100 litres in one go when they find it.", ["big", "100 litres", "a thirsty camel can drink in one go"]] ],
+    qs: [
+    ["pick", "How do tardigrades survive drying out?", ["They almost shut down", "They grow a shell", "They dig to the sea"], "It's called the tun state, and it can last for years."],
+    ["true", "A camel's hump is full of water.", false, "It's fat, which is a store of energy."],
+    ["fill", "Some Antarctic fish have ___ proteins in their blood.", ["antifreeze", "glowing", "poisonous"], "They stick to tiny ice crystals and stop them growing."],
+    ["match", "Match each animal to its survival trick.", [["Wood frog", "Freezes solid in winter"], ["Camel", "Stores fat in a hump"], ["Bear", "Sleeps through lean months"]]],
+    ["order", "Put these in order, smallest first.", ["Tardigrade", "Honeybee", "Wood frog", "Camel"], "Tardigrades are only just visible without a microscope."] ] },
+  { t: "Living together", d: "Food webs and helpful partners", cards: [
+    ["Energy leaks away", "Plants capture sunlight, grazers eat plants and hunters eat grazers. Very roughly, only a tenth of the energy passes up at each step, which is why big predators are rare.", ["bars", [["Plants", 100, "100"], ["Grazers", 10, "10"], ["Hunters", 1, "1"]]]],
+    ["Partners", "Some species live closely and both gain. Bees get nectar while flowers get pollinated. Clownfish shelter among stinging anemones and chase off fish that would eat them.", ["vs", ["The bee gets", "Nectar and pollen"], ["The flower gets", "Pollen carried to others"]]],
+    ["One species can hold it up", "Sea otters eat sea urchins, and urchins eat kelp. Where otters were hunted out, urchins multiplied and kelp forests vanished. An animal with that much influence is a keystone species.", ["flow", ["Fewer otters", "More urchins", "Less kelp"]]] ],
+    qs: [
+    ["pick", "Why are top predators rare?", ["Little energy reaches them", "They dislike company", "They have few places to sleep"], "Around 90% of the energy is lost at each step, as a rough rule."],
+    ["order", "Put these events in order.", ["Otters are hunted", "Urchins multiply", "Kelp is overgrazed", "Fish lose their shelter"], "One loss ripples through the whole community."],
+    ["fill", "A species with an unusually big influence is a ___ species.", ["keystone", "capstone", "milestone"], "The name comes from the stone that holds an arch together."],
+    ["true", "In a mutualism, both species benefit.", true, "In parasitism, one gains and the other is harmed."],
+    ["match", "Match each relationship to an example.", [["Mutualism", "Bee and flower"], ["Parasitism", "Tick and deer"], ["Predation", "Owl and mouse"]]] ] } ] },
+
+{ id: "society", name: "Power and politics", tag: "Who gets to decide, and what keeps them in check", c: "#d62839", on: "#ffffff", lessons: [
+  { t: "Kinds of government", d: "Who holds power, and why people accept it", cards: [
+    ["One, few or many", "Aristotle sorted governments by how many people rule. The idea still helps. Power can sit with one person, a small group or the people at large, and many states mix them.", ["flow", ["One: monarchy", "Few: oligarchy", "Many: democracy"]]],
+    ["Two ways to be a democracy", "In direct democracy, citizens vote on laws themselves, as some did in ancient Athens. In representative democracy, they elect people to do it for them. Most democracies today are mainly the second.", ["vs", ["Direct", "You vote on the law"], ["Representative", "You vote for the lawmaker"]]],
+    ["Why obey at all?", "Thinkers such as Hobbes, Locke and Rousseau imagined a social contract. We give up some freedom, and in return get order and protection. They disagreed on what to do if rulers break the deal.", ["vs", ["We give up", "Some freedom"], ["We get", "Order and protection"]]] ],
+    qs: [
+    ["match", "Match each word to who rules.", [["Monarchy", "One person"], ["Oligarchy", "A small group"], ["Democracy", "The people"]]],
+    ["pick", "Citizens vote on a new law in a referendum. What is this?", ["Direct democracy", "Representative democracy", "Oligarchy"], "They decide the matter themselves."],
+    ["fill", "Trading some freedom for protection is called the social ___.", ["contract", "network", "class"], "Hobbes, Locke and Rousseau each had a version."],
+    ["true", "Everyone in ancient Athens could vote.", false, "Women, enslaved people and foreigners were all shut out."],
+    ["true", "A country can have a monarch and still be a democracy.", true, "In places such as Japan, Sweden and the UK, elected politicians govern."] ] },
+  { t: "Checks and balances", d: "Keeping power from piling up", cards: [
+    ["Split the job", "Montesquieu argued in 1748 that liberty is safer when power is divided. One branch makes the laws, another carries them out, and a third settles disputes about them.", ["flow", ["Legislature makes laws", "Executive runs things", "Courts judge"]]],
+    ["Nobody above the law", "The rule of law means that laws are public, apply to everyone and bind the government too. Magna Carta, in 1215, was an early step: it put limits on an English king in writing.", ["vs", ["Rule by law", "Rulers use the law on others"], ["Rule of law", "Rulers must obey it as well"]]],
+    ["Constitutions and rights", "A constitution sets the basic rules, and is usually harder to change than ordinary law. Many protect rights such as free speech, so that a majority can't simply vote them away.", ["big", "1215", "Magna Carta is sealed"]] ],
+    qs: [
+    ["match", "Match each branch to its job.", [["Legislature", "Makes laws"], ["Executive", "Carries them out"], ["Judiciary", "Settles disputes"]]],
+    ["pick", "Which is the best example of the rule of law?", ["A president loses a court case and complies", "A king changes the law overnight", "Police follow secret rules"], "The law has to bind those in power too."],
+    ["fill", "The idea of separating powers is closely linked to ___.", ["Montesquieu", "Mozart", "Machiavelli"], "It strongly influenced the US Constitution."],
+    ["pick", "Why are constitutions often hard to change?", ["To protect basic rules and rights", "Because they're very old", "To save paper"], "A brief majority shouldn't be able to rewrite everything."],
+    ["true", "Magna Carta gave everyone in England the vote.", false, "It mainly protected barons and the Church, but its principle lasted."] ] },
+  { t: "How voting works", d: "Why the system shapes the result", cards: [
+    ["Winner takes the seat", "In first past the post, the candidate with the most votes wins, even with less than half. It's simple and gives you a local representative, but votes for the losers win nothing.", ["bars", [["Winner", 40, "40%"], ["Second", 35, "35%"], ["Third", 25, "25%"]]]],
+    ["Seats to match votes", "In proportional systems, a party with 30% of the votes gets about 30% of the seats. More voices get in, but parties often have to form coalitions to govern.", ["vs", ["First past the post", "Simple, often one-party rule"], ["Proportional", "Closer match, more coalitions"]]],
+    ["No perfect system", "In 1951, the economist Kenneth Arrow proved that no ranked voting system with three or more options can meet a short list of reasonable fairness rules all at once. Every system is a trade-off.", ["big", "0", "ranked systems that meet every rule"]] ],
+    qs: [
+    ["true", "In first past the post, the winner needs more than half of the votes.", false, "They only need more votes than anyone else."],
+    ["pick", "A party wins 20% of votes in a proportional system. About how many seats does it get?", ["20%", "None", "50%"], "Many countries also set a minimum share, such as 5%."],
+    ["fill", "Parties that join together to govern form a ___.", ["coalition", "constitution", "monarchy"], "They're common in proportional systems."],
+    ["pick", "What did Arrow prove?", ["No ranked system meets every fairness rule", "Voting is pointless", "Two parties are best"], "It's called Arrow's impossibility theorem."],
+    ["order", "Put these in order, starting with an election campaign.", ["Parties campaign", "People vote", "Votes are counted", "A government forms"], "In proportional systems, the last step can take weeks."] ] } ] }
 ];
 if (typeof module !== "undefined") module.exports = TOPICS;
