@@ -130,8 +130,8 @@ function you() {
 let S = null;                                     // the lesson in progress
 const getQ = k => { const [t, l, q] = k.split("-"); return { k, t: topic(t), g: topic(t).lessons[l].g, q: topic(t).lessons[l].qs[q] }; };
 function begin(t, l) {
-  const L = t.lessons[l], c = L.cards.map(card => ({ card })), q = L.qs.map((_, i) => getQ(`${t.id}-${l}-${i}`));
-  S = { t, l, steps: [c[0], q[0], c[1], q[1], c[2], q[2], q[3], q[4]], i: 0, missed: new Set(), total: 5 };
+  const L = t.lessons[l], q = L.qs.map((_, i) => getQ(`${t.id}-${l}-${i}`));
+  S = { t, l, steps: [{ lecture: L }, ...q], i: 0, missed: new Set(), total: 5 };
   st.last = t.id; save(); step();
 }
 function practise() {
@@ -160,9 +160,9 @@ function step() {
   const s = S.steps[S.i], t = S.t || s.t;
   S.checked = false; S.pick = null; S.wrongPair = false;
   let body, foot = `<button class="btn" id="go" disabled>Check</button>`;
-  if (s.card) {
-    body = `<div class="card" ${paint(t)}>${visual(s.card[2])}<div class="txt"><h1 tabindex="-1">${s.card[0]}</h1><p>${s.card[1]}</p></div></div>`;
-    foot = `<button class="btn" id="go">Got it</button>`;
+  if (s.lecture) {
+    body = `<article class="lecture" ${paint(t)}><h1 tabindex="-1">${s.lecture.t}</h1><p class="sub">${s.lecture.d}</p>${s.lecture.cards.map(([h, p, v]) => `<section class="card">${visual(v)}<div class="txt"><h2>${h}</h2><p>${p}</p></div></section>`).join("")}</article>`;
+    foot = `<button class="btn" id="go">Start the quiz</button>`;
   } else {
     const [k, text, a] = s.q; let area;
     if (k === "pick" || k === "fill" || k === "true") {

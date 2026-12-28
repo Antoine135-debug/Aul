@@ -72,7 +72,7 @@ fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inse
 .lesson header{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:auto;margin-block:0;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px 12px}
 .stage{flex:1;display:grid;align-items:center;width:100%;max-width:720px;margin:auto;padding:8px 20px 24px}
 .card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--panel)}
-.card .txt{padding:26px 26px 30px}.card h1{font-size:32px}.card p{font-size:19px;margin-top:12px}
+.card .txt{padding:26px 26px 30px}.lecture{display:grid;gap:24px}.lecture .sub{font-size:20px;color:var(--soft);margin-top:-14px}.card h2{font-size:30px}.card p{font-size:19px;margin-top:12px}
 .v{background:var(--c);color:var(--on);min-height:270px;padding:28px 26px;align-content:center}
 .big{display:grid;justify-items:center;text-align:center;gap:10px;font-size:19px}.big b{font-size:clamp(46px,12vw,92px);font-weight:900}
 .flow{display:grid;justify-items:center;gap:26px}.flow li{position:relative;background:var(--on);color:var(--c);font-weight:700;border-radius:99px;padding:9px 24px;text-align:center}.flow li{color:color-mix(in srgb,var(--c) 92%,#000)}
@@ -105,7 +105,7 @@ dialog{width:min(420px,calc(100% - 40px));border:0;border-radius:24px;padding:26
 .hero .btn{width:100%}.today{flex-direction:column;align-items:stretch}
 .tiles{grid-template-columns:1fr 1fr;gap:12px}.tile div{padding:8px 14px 14px}.tile h3{font-size:20px}input[type=search]{width:100%}
 .stats{grid-template-columns:1fr 1fr}.prints{grid-template-columns:1fr 1fr 1fr;gap:12px}.prints a{font-size:15px;align-content:start}
-.v{min-height:230px;padding:22px 18px}.card .txt{padding:20px 20px 24px}.card h1{font-size:28px}.card p{font-size:18px}.vs div{padding:14px}.vs b{font-size:19px}
+.v{min-height:230px;padding:22px 18px}.card .txt{padding:20px 20px 24px}.card h2{font-size:26px}.card p{font-size:18px}.vs div{padding:14px}.vs b{font-size:19px}
 .lesson footer{flex-direction:column;align-items:stretch;gap:14px}#fb:empty{display:none}.pairs .opt{padding:10px 12px;font-size:16px}
 .end .row{flex-direction:column;align-self:stretch}.end dl{gap:12px 24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

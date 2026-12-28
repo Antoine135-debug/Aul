@@ -9,7 +9,7 @@
      ["true",  statement, true|false, why]
      ["order", prompt, [items in the right order], why]
      ["match", prompt, [[left, right], ...]]
-   Order shown: card, q1, card, q2, card, q3, q4, q5. */
+   The three cards are shown together as the lecture, then the five questions as the quiz. */
 const TOPICS = [
 { id: "space", name: "Space", tag: "Stars, planets and the very long distances between them", c: "#1f2a7a", on: "#ffffff", lessons: [
   { t: "Our neighbourhood", d: "What the solar system is really made of", cards: [
