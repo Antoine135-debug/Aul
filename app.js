@@ -5,6 +5,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const day = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const GLOBE = { id: "atlas", name: "World atlas", c: "#12406b", on: "#ffffff" };
 const topic = id => TOPICS.find(t => t.id === id);
 const paint = t => `style="--c:${t.c};--on:${t.on}"`;
 
@@ -65,7 +66,14 @@ const found = q => {
   q = q.trim().toLowerCase();
   if (!q) return `<div class="tiles">${TOPICS.map(tile).join("")}</div>`;
   const hits = TOPICS.flatMap(t => t.lessons.map((l, i) => [t, l, i])).filter(([t, l]) => `${t.name} ${t.tag} ${l.t} ${l.d} ${l.cards.map(c => c[0] + " " + c[1]).join(" ")}`.toLowerCase().includes(q));
-  return hits.length ? `<ol class="path">${hits.map(([t, l, i]) => row(t, l, i, t.name)).join("")}</ol>` : `<p class="none">No lessons mention “${esc(q)}” yet. Try a broader word, such as energy or memory.</p>`;
+  const place = LANDS.some(l => plain(`${l.name} ${l.cap}`).includes(plain(q))) ? `<p class="none"><a href="#atlas">Look for “${esc(q)}” in the world atlas</a></p>` : "";
+  return place + (hits.length ? `<ol class="path">${hits.map(([t, l, i]) => row(t, l, i, t.name)).join("")}</ol>` : `<p class="none">No lessons mention “${esc(q)}” yet. Try a broader word, such as energy or memory.</p>`);
+};
+const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const lands = (q, r) => {
+  q = plain(q.trim());
+  const hits = LANDS.filter(l => (!r || l.region === r) && plain(`${l.name} ${l.cap} ${l.h} ${warText(l.w1)} ${warText(l.w2)}`).includes(q)).sort((a, b) => plain(b.name).startsWith(q) - plain(a.name).startsWith(q));
+  return `<p class="count">${hits.length === 1 ? "1 country" : `${hits.length} countries`}</p>${hits.map(l => `<details class="land"><summary><b>${l.name}</b><span>${l.cap}</span></summary><p>${l.h}</p><dl><div><dt>First World War</dt><dd>${warText(l.w1)}</dd></div><div><dt>Second World War</dt><dd>${warText(l.w2)}</dd></div></dl></details>`).join("")}`;
 };
 const row = (t, l, i, extra) => { const k = `${t.id}-${i}`, d = k in st.done; return `<li ${paint(t)} class="${d ? "done" : ""}"><a href="#lesson-${k}"><span class="dot">${d ? icon("check") : i + 1}</span><span class="what">${extra ? `<small>${extra}</small>` : ""}<b>${l.t}</b><span>${l.d}</span></span><span class="side">${d ? `Best ${st.done[k]}%` : icon("next")}</span></a></li>`; };
 
@@ -77,8 +85,16 @@ function learn() {
     <a class="btn on" href="${up ? `#lesson-${t.id}-${up[1]}` : "#review"}">${up ? (fresh ? "Start learning" : "Continue") : "Go to review"}</a></div>${art(t.id)}</div></section>
   <section class="wrap today"><div><h2>${x >= st.goal ? "Daily goal reached" : "Today's goal"}</h2>${meter(x / st.goal, "Daily goal")}<p>${x} of ${st.goal} XP</p></div>
     ${n ? `<a class="btn ghost" href="#practice">Review ${plural(n, "question")}</a>` : ""}</section>
+  <section class="wrap"><a class="globe" href="#atlas" ${paint(GLOBE)}><div><h2>World atlas</h2><p>Every country: its capital, its history and its part in both world wars.</p></div>${art("atlas")}</a></section>
   <section class="wrap"><div class="bar"><h2>Pick a topic</h2><input id="find" type="search" placeholder="Search lessons" aria-label="Search lessons"></div><div id="found">${found("")}</div></section>
   ${!installed && !framed && st.tip ? `<section class="wrap"><div class="tip">${inky("happy")}<div><h2>Keep Imprint on your home screen</h2>${installHelp()}</div><button class="x" data-do="tip" aria-label="Dismiss">${icon("close")}</button></div></section>` : ""}`;
+}
+function atlas() {
+  const regions = Object.keys(ATLAS);
+  return `<section class="hero" ${paint(GLOBE)}><div class="wrap"><div><a class="up" href="#learn">${icon("back")} All topics</a><h1>World atlas</h1><p>${LANDS.length} countries, with their capitals, their history and where they stood in both world wars.</p><a class="btn on" href="#capitals-world">Quiz me on capitals</a></div>${art("atlas")}</div></section>
+  <section class="wrap"><h2>Capitals by region</h2><div class="row quizzes">${regions.map(r => `<a class="btn ghost" href="#capitals-${r.toLowerCase()}">${r}</a>`).join("")}</div></section>
+  <section class="wrap"><div class="bar"><h2>Every country</h2><div class="filters"><select id="region" aria-label="Region"><option value="">All regions</option>${regions.map(r => `<option>${r}</option>`).join("")}</select><input id="land" type="search" placeholder="Country, capital or event" aria-label="Search countries"></div></div><div id="lands">${lands("", "")}</div>
+  <p class="note">Includes the 193 UN members, observer states Palestine and Vatican City, and Kosovo and Taiwan, whose status is disputed. War entries describe the land of today's country, which often didn't exist yet.</p></section>`;
 }
 function topicPage(t) {
   const n = nextIn(t), i = Math.max(0, n);
@@ -112,7 +128,7 @@ function you() {
 
 /* ---------- lessons and reviews ---------- */
 let S = null;                                     // the lesson in progress
-const getQ = k => { const [t, l, q] = k.split("-"); return { k, t: topic(t), q: topic(t).lessons[l].qs[q] }; };
+const getQ = k => { const [t, l, q] = k.split("-"); return { k, t: topic(t), g: topic(t).lessons[l].g, q: topic(t).lessons[l].qs[q] }; };
 function begin(t, l) {
   const L = t.lessons[l], c = L.cards.map(card => ({ card })), q = L.qs.map((_, i) => getQ(`${t.id}-${l}-${i}`));
   S = { t, l, steps: [c[0], q[0], c[1], q[1], c[2], q[2], q[3], q[4]], i: 0, missed: new Set(), total: 5 };
@@ -123,6 +139,14 @@ function practise() {
   if (!ks.length) { location.replace("#review"); return; }
   S = { t: null, steps: shuffle(ks).map(getQ), i: 0, missed: new Set(), total: ks.length };
   step();
+}
+function capitals(r) {
+  const pool = LANDS.filter(l => l.quiz && (r === "world" || l.region.toLowerCase() === r));
+  const steps = shuffle(pool).slice(0, 10).map((l, i) => {
+    const near = shuffle(pool.filter(x => x !== l && x.region === l.region)).slice(0, 3), why = `${l.h}`;
+    return { k: l.name, t: GLOBE, q: i % 3 === 2 ? ["pick", `${l.cap} is the capital of which country?`, [l.name, ...near.map(x => x.name)], why] : ["pick", `What is the capital of ${l.name}?`, [l.cap, ...near.map(x => x.cap)], why] };
+  });
+  S = { t: null, quiz: r, steps, i: 0, missed: new Set(), total: steps.length }; step();
 }
 const visual = v => {
   const [k, a, b] = v;
@@ -160,11 +184,11 @@ function step() {
 }
 function verdict(ok) {
   const s = S.steps[S.i], [k, , a, why] = s.q; S.checked = true;
-  if (!ok) { if (!s.again) S.missed.add(s.k); S.steps.push({ ...getQ(s.k), again: true }); }
-  play(ok ? [523, 784] : [220, 175]);
+  if (!ok) { if (!s.again) S.missed.add(s.k); S.steps.push({ ...s, again: true }); }
+  if (!s.g) play(ok ? [523, 784] : [220, 175]);
   const answer = k === "order" ? a.join(", ") : S.right;
   $(".lesson").classList.add(ok ? "ok" : "no");
-  $("#fb").innerHTML = `${inky(ok ? "wow" : "oops")}<div><b>${ok ? "That's right" : k === "match" ? "All matched, with a slip" : `Answer: ${answer}`}</b><p>${why || (ok ? "Every pair in place." : "You'll see this one again before you finish.")}</p></div>`;
+  $("#fb").innerHTML = `${s.g ? "" : inky(ok ? "wow" : "oops")}<div><b>${ok ? "That's right" : k === "match" ? "All matched, with a slip" : `Answer: ${answer}`}</b><p>${why || (ok ? "Every pair in place." : "You'll see this one again before you finish.")}</p></div>`;
   const go = $("#go"); go.disabled = false; go.textContent = "Continue"; go.focus({ preventScroll: true });
   main.querySelectorAll(".opt").forEach(b => b.disabled = true);
   main.querySelector("[role=progressbar] i").style.width = `${(S.i + 1) / S.steps.length * 100}%`;
@@ -208,7 +232,7 @@ function advance() {
 }
 function finish() {
   const right = S.total - S.missed.size, xp = (S.t ? 10 : 5) + right * 2, before = streak(), pct = Math.round(right / S.total * 100), was = xpToday();
-  for (const k of new Set(S.steps.filter(s => s.q).map(s => s.k))) {
+  if (!S.quiz) for (const k of new Set(S.steps.filter(s => s.q).map(s => s.k))) {
     const old = st.cards[k], early = old && old.due > day();
     const b = S.missed.has(k) ? 0 : !old ? 1 : early ? old.b : Math.min(GAPS.length - 1, old.b + 1);
     st.cards[k] = { b, due: early && b ? old.due : day(GAPS[b]) };
@@ -220,13 +244,14 @@ function finish() {
     st.done[k] = Math.max(st.done[k] || 0, pct);
     newPrint = had < S.t.lessons.length && doneIn(S.t) === S.t.lessons.length;
     const u = upNext(); if (u) next = `<a class="btn" href="#lesson-${u[0].id}-${u[1]}">Next: ${u[0].lessons[u[1]].t}</a>`;
-  } else if (due().length) next = `<button class="btn" data-do="more">Keep reviewing</button>`;
-  save(); play([523, 659, 784, 1047]);
+  } else if (S.quiz) next = `<button class="btn" data-do="again" data-r="${S.quiz}">Another round</button>`;
+  else if (due().length) next = `<button class="btn" data-do="more">Keep reviewing</button>`;
+  const grave = S.t?.lessons[S.l].g; save(); if (!grave) play([523, 659, 784, 1047]);
   const now = streak(), goal = was < st.goal && was + xp >= st.goal;
-  const t = S.t, home = t ? `#topic-${t.id}` : "#learn";
+  const t = S.t, home = t ? `#topic-${t.id}` : S.quiz ? "#atlas" : "#learn";
   main.innerHTML = `<div class="end" ${t ? paint(t) : `style="--c:#3348e0;--on:#fff"`}><div class="print">${t ? art(t.id) : inky("wow")}</div>
-    <h1 tabindex="-1">${newPrint ? `${t.name} is printed` : t ? "Lesson imprinted" : "Review done"}</h1>
-    <p>${newPrint ? "You've finished every lesson in this topic. The print is yours." : goal ? "That's your daily goal reached." : now > before ? `Your streak is now ${plural(now, "day")}.` : S.missed.size ? "The ones you missed are waiting in Review." : "Not a single slip."}</p>
+    <h1 tabindex="-1">${newPrint ? `${t.name} is printed` : t ? (grave ? "Lesson finished" : "Lesson imprinted") : S.quiz ? "Quiz done" : "Review done"}</h1>
+    <p>${newPrint ? "You've finished every lesson in this topic. The print is yours." : goal ? "That's your daily goal reached." : now > before ? `Your streak is now ${plural(now, "day")}.` : S.quiz ? (S.missed.size ? "The more rounds you play, the more will stick." : "A perfect round.") : S.missed.size ? "The ones you missed are waiting in Review." : "Not a single slip."}</p>
     <dl><div><dt>XP earned</dt><dd>${xp}</dd></div><div><dt>Right first time</dt><dd>${right} of ${S.total}</dd></div><div><dt>Streak</dt><dd>${now}</dd></div></dl>
     <div class="row">${next}<a class="btn ghost" href="${home}">Done</a></div></div>`;
   S = null; scrollTo(0, 0); main.querySelector("h1").focus({ preventScroll: true });
@@ -236,13 +261,13 @@ function finish() {
 function render(top = true) {
   const h = location.hash.slice(1), [a, b, c] = h.split("-"), t = topic(b);
   S = null; if ($("dialog").open) $("dialog").close();
-  const busy = (a === "lesson" && t?.lessons[c]) || a === "practice";
+  const busy = (a === "lesson" && t?.lessons[c]) || a === "practice" || (a === "capitals" && (b === "world" || Object.keys(ATLAS).some(r => r.toLowerCase() === b)));
   document.body.classList.toggle("busy", !!busy);
   const tab = a === "review" || a === "you" ? a : "learn";
   document.querySelectorAll("nav a").forEach(x => x.getAttribute("href") === "#" + tab ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
   $("#streak").textContent = streak(); $("#xp").textContent = xpAll(); $("#due").textContent = due().length || "";
-  if (busy) return a === "practice" ? practise() : begin(t, +c);
-  main.innerHTML = a === "topic" && t ? topicPage(t) : a === "review" ? review() : a === "you" ? you() : learn();
+  if (busy) return a === "capitals" ? capitals(b) : a === "practice" ? practise() : begin(t, +c);
+  main.innerHTML = a === "atlas" ? atlas() : a === "topic" && t ? topicPage(t) : a === "review" ? review() : a === "you" ? you() : learn();
   if (top) scrollTo(0, 0);
 }
 const ask = (title, text, yes, act) => {
@@ -251,8 +276,9 @@ const ask = (title, text, yes, act) => {
 };
 const say = m => { $("#msg").textContent = m; };
 const acts = {
-  quit: () => { const leave = () => { location.hash = S?.t ? `topic-${S.t.id}` : "review"; }; S.i ? ask("Leave now?", "Your progress in this session won't be saved.", "Leave", leave) : leave(); },
+  quit: () => { const leave = () => { location.hash = S?.t ? `topic-${S.t.id}` : S?.quiz ? "atlas" : "review"; }; S.i ? ask("Leave now?", "Your progress in this session won't be saved.", "Leave", leave) : leave(); },
   more: () => practise(),
+  again: b => capitals(b.dataset.r),
   tip: () => { st.tip = false; save(); render(false); },
   install: async () => { const p = prompter; prompter = null; await p?.prompt(); render(false); },
   copy: async () => { const c = btoa(JSON.stringify(st)); $("#code").value = c; try { await navigator.clipboard.writeText(c); say("Copied. Paste it into Imprint on your other device."); } catch { $("#code").select(); say("Your code is in the box. Copy it from there."); } },
@@ -265,10 +291,11 @@ const acts = {
 };
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.do) acts[b.dataset.do](); else if (S && b.id === "go") advance(); else if (S && b.classList.contains("opt")) choose(b);
+  if (b.dataset.do) acts[b.dataset.do](b); else if (S && b.id === "go") advance(); else if (S && b.classList.contains("opt")) choose(b);
 });
 document.addEventListener("input", e => {
   if (e.target.id === "find") $("#found").innerHTML = found(e.target.value);
+  if (e.target.id === "land" || e.target.id === "region") $("#lands").innerHTML = lands($("#land").value, $("#region").value);
   if (e.target.name === "goal") { st.goal = +e.target.value; save(); render(false); $("#goal-" + st.goal).focus({ preventScroll: true }); }
   if (e.target.id === "sound") { st.sound = e.target.checked; save(); play([523, 784]); }
 });

@@ -1,5 +1,6 @@
 /* All of Imprint's lessons live here. See README.md for how to add more.
    lesson: { t: title, d: one-line description, cards: [3], qs: [5] }
+   Add g: 1 to a lesson on a grave subject, and it plays without the mascot and sounds.
    card:   [heading, text, visual]
    visual: ["big", number, caption] | ["flow", [steps]] | ["bars", [[label, value, shown]]] | ["vs", [name, text], [name, text]]
    question (in choices, the FIRST option is the right one; the app shuffles them):
@@ -50,7 +51,27 @@ const TOPICS = [
     ["true", "Every planet in a habitable zone has life.", false, "It only means that liquid water could exist there. No life beyond Earth has been confirmed."],
     ["fill", "\"Where is everybody?\" is the heart of the Fermi ___.", ["paradox", "equation", "telescope"], "It's named after the physicist Enrico Fermi."],
     ["pick", "What does the habitable zone depend on most?", ["Distance from the star", "The number of moons", "The planet's colour"], "Brighter stars have habitable zones that are farther out."],
-    ["match", "Match each world to why it interests scientists.", [["Europa", "Ocean under its ice"], ["Mars", "Signs of ancient rivers"], ["Venus", "Runaway greenhouse heat"]]] ] } ] },
+    ["match", "Match each world to why it interests scientists.", [["Europa", "Ocean under its ice"], ["Mars", "Signs of ancient rivers"], ["Venus", "Runaway greenhouse heat"]]] ] },
+  { t: "Galaxies", d: "Our island of stars, and the others", cards: [
+    ["The Milky Way", "All the stars you can see with the naked eye belong to our galaxy, a flat spiral about 100,000 light years across. The Sun sits about halfway out, and takes around 230 million years to go round once.", ["big", "230 million", "years for one lap of the galaxy"]],
+    ["Island universes", "Until the 1920s, many astronomers thought that the Milky Way was everything. Then Edwin Hubble showed that Andromeda is a separate galaxy. We now think there are hundreds of billions or more.", ["flow", ["Planet", "Star system", "Galaxy", "Cluster"]]],
+    ["Something's missing", "Galaxies spin so fast that the matter we can see couldn't hold them together. Most astronomers think that unseen dark matter supplies the extra gravity. Nobody has yet detected what it's made of.", ["bars", [["Dark energy", 68, "about 68%"], ["Dark matter", 27, "about 27%"], ["Ordinary matter", 5, "about 5%"]]]] ],
+    qs: [
+    ["fill", "Our galaxy is called the ___.", ["Milky Way", "Andromeda", "Big Dipper"], "Andromeda is our nearest large neighbour."],
+    ["order", "Put these in order, smallest first.", ["Earth", "Solar system", "Milky Way", "Galaxy cluster"], "Each is enormously larger than the one before."],
+    ["pick", "What did Hubble show in the 1920s?", ["Other galaxies exist", "The Sun is a star", "Mars has water"], "It made the known universe vastly bigger."],
+    ["pick", "Why do astronomers think dark matter exists?", ["Galaxies need extra gravity to hold together", "They've photographed it up close", "It glows faintly red"], "Its effects are seen, but its nature is unknown."],
+    ["true", "Ordinary matter makes up most of the universe.", false, "It's only about 5% of the total."] ] },
+  { t: "The Big Bang", d: "How it all began, and how it may end", cards: [
+    ["Everything was closer", "Galaxies are moving apart, so in the past they were closer together. Run it back and you reach a hot, dense state about 13.8 billion years ago. That's what the Big Bang means.", ["big", "13.8 billion", "years since the Big Bang"]],
+    ["Not an explosion in space", "It didn't go off at one spot. Space itself expanded, everywhere at once. The theory describes what happened from a tiny fraction of a second on. What came before, if anything, isn't known.", ["vs", ["Wrong picture", "A bomb in empty space"], ["Better picture", "Space itself stretching"]]],
+    ["The afterglow", "The leftover glow of the early universe still fills the sky as faint microwaves. Two engineers found it by accident in 1964 and at first suspected pigeon droppings in their antenna.", ["flow", ["Hot early universe", "First atoms", "First stars", "Today"]]] ],
+    qs: [
+    ["fill", "The universe is about ___ billion years old.", ["13.8", "4.5", "100"], "Earth is about 4.5 billion years old."],
+    ["true", "The Big Bang was an explosion at one point in empty space.", false, "Space itself expanded, everywhere at once."],
+    ["pick", "What is the cosmic microwave background?", ["The afterglow of the early universe", "Signals from kitchen ovens", "Light from the nearest stars"], "It's one of the strongest pieces of evidence for the Big Bang."],
+    ["order", "Put these in order.", ["Big Bang", "First stars", "Sun and Earth form", "First humans"], "Our species has been around for only a sliver of the story."],
+    ["pick", "Is the universe's expansion slowing down?", ["No, evidence says it has sped up", "Yes, it has nearly stopped", "It never expanded"], "The cause is called dark energy, and its nature is a big open question."] ] } ] },
 
 { id: "mind", name: "The mind", tag: "Why you think, remember and decide the way you do", c: "#ff8fa8", on: "#1a1440", lessons: [
   { t: "Mental shortcuts", d: "The biases that quietly steer you", cards: [
@@ -92,7 +113,47 @@ const TOPICS = [
     ["fill", "The hormone that makes your heart race in a fright is ___.", ["adrenaline", "insulin", "melatonin"], "Melatonin is linked to sleep, and insulin to blood sugar."],
     ["pick", "Which one is reappraisal?", ["\"This interview is a chance to practise\"", "\"I'm not nervous at all\"", "\"I won't think about it\""], "It changes the meaning of the event instead of denying the feeling."],
     ["true", "All stress is harmful.", false, "Short bursts can sharpen you. Long stretches without recovery do the damage."],
-    ["order", "Put the stress response in order.", ["You sense a threat", "Adrenaline is released", "Your heart speeds up", "Your body calms down"], "The calming-down stage is the one that chronic stress cuts short."] ] } ] },
+    ["order", "Put the stress response in order.", ["You sense a threat", "Adrenaline is released", "Your heart speeds up", "Your body calms down"], "The calming-down stage is the one that chronic stress cuts short."] ] },
+  { t: "Dreams", d: "What your mind does at night", cards: [
+    ["Vivid stories in REM", "The most vivid dreams come in REM sleep, when the brain is almost as active as when awake. The areas for emotion are busy, while those for logic are quieter. That may be why odd things seem normal.", ["vs", ["More active", "Emotion and images"], ["Quieter", "Logic and self-control"]]],
+    ["Why do we dream?", "Nobody knows for sure. Dreams may help to process emotions, sort memories, rehearse threats, or may be a by-product of a busy brain. Freud saw hidden wishes in them, but there's little evidence for that.", ["flow", ["Process feelings", "Sort memories", "Rehearse threats"]]],
+    ["Knowing that you're dreaming", "In a lucid dream, you realise that you're dreaming, and can sometimes steer it. Sleepers have even signalled to researchers from inside a dream with agreed eye movements.", ["big", "About half", "of people report at least one lucid dream"]] ],
+    qs: [
+    ["fill", "The most vivid dreams happen in ___ sleep.", ["REM", "deep", "light"], "REM stands for rapid eye movement."],
+    ["true", "Science has proved exactly why we dream.", false, "There are several good ideas, and none is settled."],
+    ["pick", "What is a lucid dream?", ["One where you know you're dreaming", "One that comes true", "One without any pictures"], "Some people can train themselves to have them."],
+    ["pick", "Why might strange things seem normal in a dream?", ["Areas for logic are less active", "The eyes are closed", "Dreams last all night"], "The parts that check for sense are turned down."],
+    ["true", "People who say they never dream may just not remember.", true, "Woken during REM sleep, many of them do report dreams."] ] },
+  { t: "Consciousness", d: "The mystery of being you", cards: [
+    ["What it's like", "Consciousness is having an experience: the redness of red, the sting of pain. The philosopher Thomas Nagel asked what it's like to be a bat. We can study its brain, but not feel its world from the inside.", ["vs", ["From outside", "Brain activity we can measure"], ["From inside", "What it feels like"]]],
+    ["The hard problem", "Scientists can explain how the brain reacts, remembers and pays attention. David Chalmers calls it the hard problem to say why any of that should feel like something at all.", ["flow", ["Light", "Eye", "Brain signals", "Seeing red?"]]],
+    ["Clues from the brain", "Consciousness fades in deep sleep and under anaesthesia, though the brain stays active. What seems to change is how widely its regions share information. Rival theories are now being tested against each other.", ["vs", ["Awake", "Signals spread widely"], ["Anaesthetised", "Signals stay local"]]] ],
+    qs: [
+    ["pick", "What is the \"hard problem\"?", ["Why brain activity feels like something", "How to wake up early", "How nerves carry signals"], "The term comes from the philosopher David Chalmers."],
+    ["fill", "Thomas Nagel asked what it's like to be a ___.", ["bat", "stone", "robot"], "Bats sense by echo, which we can hardly imagine."],
+    ["true", "The brain is completely inactive under anaesthesia.", false, "It's active, but its regions communicate less widely."],
+    ["pick", "Is there an agreed scientific theory of consciousness?", ["Not yet, several compete", "Yes, since Freud", "Yes, since the 1800s"], "Two of the best known are global workspace and integrated information theory."],
+    ["pick", "Which of these is a conscious experience?", ["Tasting chocolate", "Your liver cleaning blood", "Hair growing"], "You feel the first one. The others happen without you noticing."] ] },
+  { t: "What is psychology?", d: "The science of mind and behaviour", cards: [
+    ["From couch to lab", "Wilhelm Wundt opened the first psychology laboratory in Leipzig in 1879. Freud made the unconscious famous. Behaviourists studied only what they could observe. Today the field leans on experiments and brain science.", ["flow", ["Wundt's lab", "Freud", "Behaviourism", "Modern science"]]],
+    ["Learning by association", "Ivan Pavlov noticed that dogs drooled at signs that food was coming. Pair a neutral sound with food often enough, and the sound alone will do it. Adverts use the same trick on you.", ["flow", ["Sound + food", "Repeat", "Sound alone", "Drooling"]]],
+    ["Checking its own work", "In 2015, researchers repeated 100 published studies, and only about 36% gave a clear positive result again. Psychology has since tightened its methods. Be wary of a single surprising study.", ["bars", [["Original studies", 97, "97% positive"], ["When repeated", 36, "36% positive"]]]] ],
+    qs: [
+    ["pick", "Who opened the first psychology laboratory?", ["Wilhelm Wundt", "Sigmund Freud", "Ivan Pavlov"], "It was in Leipzig in 1879."],
+    ["fill", "Pavlov is famous for his experiments with ___.", ["dogs", "pigeons", "rats"], "Pigeons and rats are linked with B. F. Skinner."],
+    ["pick", "Why does it matter to repeat a study?", ["The first result may have been a fluke", "It makes the paper longer", "The law requires it"], "A finding that can't be repeated shouldn't be relied on."],
+    ["true", "Psychologists and psychiatrists do exactly the same job.", false, "Psychiatrists are medical doctors. In most places, psychologists don't prescribe medicines."],
+    ["match", "Match each approach to its focus.", [["Freud", "The unconscious"], ["Behaviourism", "Actions you can observe"], ["Cognitive psychology", "How we think"]]] ] },
+  { t: "More biases", d: "Six more traps, and how to dodge them", cards: [
+    ["Judging people", "When someone else is late, we think they're careless. When we're late, it was the traffic. We overrate character and underrate circumstances in others. It's called the fundamental attribution error.", ["vs", ["Them", "They're careless"], ["Me", "There was traffic"]]],
+    ["Throwing good after bad", "You keep watching a dull film because you paid for it. That's the sunk cost fallacy. The money is gone either way. Ask only whether the next hour is worth it.", ["flow", ["Paid already", "Not enjoying it", "Stay anyway", "Lose time too"]]],
+    ["What's easy to recall", "Plane crashes make the news, so flying feels risky. Car trips feel safe, though they're far more dangerous per kilometre. We judge how common things are by how easily examples come to mind.", ["vs", ["Feels dangerous", "Flying"], ["Is more dangerous", "Driving the same distance"]]] ],
+    qs: [
+    ["pick", "\"I can't quit now, I've already spent so much.\" Which bias is this?", ["Sunk cost", "Halo effect", "Anchoring"], "Money already spent shouldn't decide what you do next."],
+    ["fill", "Judging risk by how easily examples come to mind is the ___ heuristic.", ["availability", "probability", "stability"], "News coverage strongly affects it."],
+    ["match", "Match each bias to an example.", [["Halo effect", "Attractive, so must be honest"], ["Bandwagon", "Everyone's buying it"], ["Survivorship", "Studying only the winners"]]],
+    ["pick", "A driver cuts you off. Which thought avoids the attribution error?", ["\"Maybe it's an emergency\"", "\"What a selfish person\"", "\"People like that never change\""], "It leaves room for circumstances you can't see."],
+    ["true", "Flying is more dangerous per kilometre than driving.", false, "On scheduled airlines it's far safer."] ] } ] },
 
 { id: "money", name: "Money", tag: "Interest, inflation and risk without the jargon", c: "#ffc933", on: "#1a1440", lessons: [
   { t: "Compound interest", d: "How growth builds on growth", cards: [
@@ -176,7 +237,77 @@ const TOPICS = [
     ["pick", "Why did they avoid fighting each other directly?", ["Nuclear war could destroy both", "They had no armies", "The UN had banned it"], "The idea is known as mutually assured destruction."],
     ["fill", "The Berlin Wall opened in ___.", ["1989", "1961", "1945"], "It had divided the city for 28 years."],
     ["order", "Put these events in order.", ["Second World War ends", "Berlin Wall is built", "Cuban Missile Crisis", "Soviet Union dissolves"], "1945, 1961, 1962 and 1991."],
-    ["true", "Nobody died in fighting during the Cold War.", false, "Millions died in connected wars, including those in Korea, Vietnam and Afghanistan."] ] } ] },
+    ["true", "Nobody died in fighting during the Cold War.", false, "Millions died in connected wars, including those in Korea, Vietnam and Afghanistan."] ] },
+  { t: "Before history", d: "The long human story before writing", cards: [
+    ["A very long beginning", "Prehistory is everything before written records. The oldest known stone tools are about 3.3 million years old. Our own species appeared in Africa around 300,000 years ago. Dinosaurs were long gone by then.", ["bars", [["Since the first tools", 3300, "3.3 million yrs"], ["Since our species began", 300, "300,000 yrs"], ["Since writing", 5, "5,000 yrs"]]]],
+    ["We weren't alone", "Neanderthals lived in Europe and western Asia, made tools and cared for their injured. When our ancestors spread out of Africa, the two groups had children together. Most people alive carry a little Neanderthal DNA.", ["big", "1 to 2%", "Neanderthal DNA in many people today"]],
+    ["Artists in the dark", "More than 30,000 years ago, people painted lions, horses and rhinos deep in Chauvet Cave in France. They also made flutes from bone. They had minds like ours.", ["flow", ["Stone tools", "Fire", "Art and music", "Farming"]]] ],
+    qs: [
+    ["fill", "Prehistory means the time before ___.", ["writing", "fire", "animals"], "It ended at different times in different places."],
+    ["true", "Early humans hunted dinosaurs.", false, "Dinosaurs, apart from birds, died out about 66 million years ago."],
+    ["pick", "Where did our species first appear?", ["Africa", "Europe", "Australia"], "All people alive today have African roots."],
+    ["pick", "What happened when our ancestors met Neanderthals?", ["They sometimes had children together", "They never met at all", "They traded in coins"], "The DNA evidence came out in 2010."],
+    ["order", "Put these in order, earliest first.", ["First stone tools", "Our species appears", "Chauvet cave paintings", "Farming begins"], "3.3 million, 300,000, over 30,000 and 12,000 years ago."] ] },
+  { t: "Ancient trade", d: "Tin, salt, spices and the first coins", cards: [
+    ["A shipwreck full of clues", "Around 1300 BCE a ship sank off Uluburun in Turkey. It carried ten tonnes of copper, a tonne of tin, glass, ivory and ebony. Its cargo linked at least seven cultures.", ["bars", [["Copper", 10, "10 tonnes"], ["Tin", 1, "1 tonne"]]]],
+    ["Winds and camels", "Sailors in the Indian Ocean used monsoon winds, which reverse with the seasons, to go out and come home. In the Sahara, camel caravans carried salt south and gold north.", ["vs", ["Indian Ocean", "Spices and cloth, moved by monsoon"], ["Sahara", "Salt for gold, moved by camel"]]],
+    ["Money makes it easier", "Early trade used barter, credit and weighed silver. Around 600 BCE, Lydia, in today's Turkey, issued some of the first stamped coins. A trusted stamp meant less weighing and arguing.", ["flow", ["Barter and credit", "Weighed silver", "Stamped coins"]]] ],
+    qs: [
+    ["pick", "Why were tin and copper so valuable?", ["Together they make bronze", "They were eaten as medicine", "They were used as writing paper"], "Tin was rare, so it travelled huge distances."],
+    ["fill", "Indian Ocean traders relied on ___ winds.", ["monsoon", "polar", "desert"], "They blow one way in summer and the other way in winter."],
+    ["match", "Match each good to a famous source.", [["Gold", "West Africa"], ["Silk", "China"], ["Pepper", "India"]]],
+    ["true", "Coins existed from the very start of trade.", false, "People traded for thousands of years before the first coins, around 600 BCE."],
+    ["pick", "What crossed the Sahara southwards in large amounts?", ["Salt", "Ice", "Rice"], "It was vital for health and for preserving food."] ] },
+  { t: "The Bronze Age collapse", d: "When a connected world fell apart", cards: [
+    ["A connected world", "By 1300 BCE, Egypt, the Hittites, Mycenaean Greece, Cyprus and others were linked by trade and diplomacy. Kings wrote to each other as brothers. Their bronze depended on distant tin.", ["flow", ["Egypt", "Hittites", "Mycenaeans", "Cyprus"]]],
+    ["Then it broke", "Within a few decades around 1200 to 1150 BCE, cities burned, the Hittite Empire vanished and Greece lost writing for centuries. Egypt survived, but weakened. It fought off raiders we call the Sea Peoples.", ["big", "c. 1200 BCE", "the start of the collapse"]],
+    ["No single culprit", "Evidence points to long drought, famine, earthquakes, revolts, invasion and broken trade. Many scholars think they fed on each other. In a tightly linked system, one failure can bring down the next.", ["flow", ["Drought", "Hunger", "Unrest and raids", "Trade fails"]]] ],
+    qs: [
+    ["pick", "Which great power disappeared in the collapse?", ["The Hittite Empire", "The Roman Empire", "The Persian Empire"], "The other two came many centuries later."],
+    ["fill", "Egypt fought raiders known as the ___ Peoples.", ["Sea", "Sand", "Sky"], "Who they were and where they came from is still debated."],
+    ["true", "Historians agree on one single cause.", false, "Most now favour a mix of causes that made each other worse."],
+    ["pick", "Which skill did Greece lose for centuries?", ["Writing", "Farming", "Sailing"], "The earlier script, Linear B, was forgotten. Greece later adopted an alphabet."],
+    ["pick", "Which metal became common in the age that followed?", ["Iron", "Aluminium", "Steel"], "Iron ore is far easier to find than tin."] ] },
+  { t: "The Middle Ages", d: "Castles, plague and brighter than you think", cards: [
+    ["A thousand years", "In Europe, the Middle Ages run from about 500 to 1500. In many areas, lords held land in return for loyalty and military service, while peasants worked it. Most people farmed.", ["flow", ["King", "Lords", "Knights", "Peasants"]]],
+    ["Not so dark", "The period gave Europe its first universities, great cathedrals and reading glasses. Meanwhile scholars in Baghdad, Cairo and Córdoba advanced algebra, medicine and optics.", ["vs", ["Myth", "Everyone thought the Earth was flat"], ["Fact", "Educated people knew it was round"]]],
+    ["Plague changed the balance", "The Black Death reached Europe in 1347. With so many dead, workers were scarce, so survivors could often demand better pay. That helped to weaken serfdom in western Europe.", ["flow", ["Mass death", "Few workers", "Higher wages", "Weaker lords"]]] ],
+    qs: [
+    ["fill", "The European Middle Ages lasted roughly from 500 to ___.", ["1500", "1000", "1900"], "The dates are a convention, and historians vary."],
+    ["true", "Educated medieval people believed that the Earth was flat.", false, "They knew it was a sphere, as the ancient Greeks had shown."],
+    ["pick", "How did the Black Death affect many surviving workers?", ["They could ask for better pay", "They were all made knights", "They lost the right to farm"], "There were fewer workers, so their labour was worth more."],
+    ["order", "Put medieval society in order, from the top.", ["King", "Lord", "Knight", "Peasant"], "The real system was messier, and varied from place to place."],
+    ["pick", "Where was algebra greatly advanced in this period?", ["Baghdad", "Reykjavik", "Dublin"], "Al-Khwarizmi's 9th-century book gave algebra its name."] ] },
+  { t: "The dancing plague", d: "Strasbourg, 1518: a town that couldn't stop", cards: [
+    ["It started with one woman", "In July 1518, a woman remembered as Frau Troffea began to dance in a street in Strasbourg, and didn't stop for days. Within weeks, as many as 400 people had reportedly joined in.", ["bars", [["At first", 1, "1 dancer"], ["Within a month", 400, "up to 400"]]]],
+    ["A disastrous cure", "The authorities thought that the dancers had to dance it out, so they provided halls and musicians. That seems to have made it worse. Some accounts speak of deaths, though the number is unclear.", ["flow", ["Dancing spreads", "Music provided", "It gets worse", "Shrine visits"]]],
+    ["What was it?", "One theory blames ergot, a poisonous mould on rye, but it rarely allows days of dancing. Many historians prefer mass psychogenic illness: real symptoms, spread by extreme stress and shared belief in a saint's curse.", ["vs", ["Ergot poisoning", "Mould on bread"], ["Mass psychogenic illness", "Stress plus shared belief"]]] ],
+    qs: [
+    ["fill", "The 1518 dancing plague struck the city of ___.", ["Strasbourg", "Venice", "London"], "It was then part of the Holy Roman Empire, and is now in France."],
+    ["pick", "What did the authorities do at first?", ["Provided musicians and space to dance", "Banned bread", "Closed the city gates"], "They believed that more dancing would cure it."],
+    ["pick", "What do many historians think was the cause?", ["Stress and shared belief", "A new kind of music", "A dance contest"], "The town had suffered famine and disease."],
+    ["true", "Records clearly state how many people died.", false, "Later accounts mention deaths, but the numbers can't be confirmed."],
+    ["true", "Psychogenic illness means that people are faking.", false, "The symptoms are real and not under conscious control."] ] },
+  { t: "The Cold War up close", d: "Spies, space and near misses", cards: [
+    ["The race to the Moon", "In 1957 the Soviet Union launched Sputnik, the first satellite, and in 1961 Yuri Gagarin became the first person in space. The US answered by landing people on the Moon in 1969.", ["flow", ["Sputnik 1957", "Gagarin 1961", "Moon landing 1969"]]],
+    ["Fought through others", "The superpowers backed opposite sides in Korea, Vietnam, Angola, Afghanistan and elsewhere. They also helped to topple governments. For millions of people, this war was anything but cold.", ["vs", ["Superpowers", "Sent weapons, money and advisers"], ["Local people", "Paid much of the price"]]],
+    ["The man who waited", "In 1983 a Soviet warning system reported US missiles on the way. The officer on duty, Stanislav Petrov, judged it a false alarm and didn't report an attack. He was right.", ["big", "1983", "the false alarm"]] ],
+    qs: [
+    ["order", "Put these in order.", ["Sputnik", "Gagarin in space", "Moon landing", "Fall of the Berlin Wall"], "1957, 1961, 1969 and 1989."],
+    ["fill", "A war in which big powers back opposing sides is a ___ war.", ["proxy", "civil", "trade"], "Vietnam and Angola are often given as examples."],
+    ["pick", "What did Stanislav Petrov do?", ["Judged a missile warning to be false", "Flew a spy plane over Cuba", "Built the first satellite"], "The satellites had mistaken sunlight on clouds for launches."],
+    ["match", "Match each alliance to its side.", [["NATO", "Led by the US"], ["Warsaw Pact", "Led by the USSR"], ["Non-Aligned Movement", "Neither side"]]],
+    ["true", "The first person in space was American.", false, "Yuri Gagarin was a Soviet cosmonaut."] ] },
+  { t: "Chernobyl", d: "The worst nuclear accident in history", g: 1, cards: [
+    ["A test goes wrong", "On 26 April 1986, workers at Chernobyl, in Soviet Ukraine, ran a safety test with key protections switched off. A flawed reactor design let power surge out of control. Reactor 4 exploded.", ["flow", ["Safety test", "Power surge", "Explosion", "Fire for days"]]],
+    ["Silence, then evacuation", "The nearby town of Pripyat, with about 49,000 people, wasn't evacuated until the next day. The Soviet Union told the world only after radiation had set off alarms in Sweden.", ["big", "36 hours", "before Pripyat was evacuated, roughly"]],
+    ["The cost", "About 30 people died within months, mainly from radiation. Thousands of children later developed thyroid cancer, most of whom were treated. Estimates of eventual deaths run from about 4,000 to far higher, and are disputed.", ["vs", ["Known early deaths", "About 30"], ["Long-term deaths", "Thousands, exact number disputed"]]] ],
+    qs: [
+    ["fill", "Chernobyl is in what is now ___.", ["Ukraine", "Poland", "Finland"], "In 1986 it was part of the Soviet Union."],
+    ["pick", "What caused the explosion?", ["A flawed design and a mishandled test", "An earthquake", "A missile attack"], "Safety systems had been turned off for the test."],
+    ["pick", "How did other countries first learn of it?", ["Alarms went off in Sweden", "Moscow phoned them at once", "A film crew was there"], "Workers at a Swedish plant detected fallout from far away."],
+    ["true", "Everyone agrees on the total number of deaths.", false, "Long-term cancers are hard to trace to one cause, so estimates vary widely."],
+    ["pick", "What covers the ruined reactor today?", ["A huge steel arch", "A lake", "Nothing at all"], "The New Safe Confinement was slid into place in 2016."] ] } ] },
 
 { id: "body", name: "The human body", tag: "The machinery that keeps you going", c: "#b3174a", on: "#ffffff", lessons: [
   { t: "Heart and blood", d: "Your delivery network", cards: [
@@ -218,7 +349,27 @@ const TOPICS = [
     ["pick", "Where are most nutrients absorbed?", ["The small intestine", "The stomach", "The large intestine"], "The villi give it a very large area to absorb through."],
     ["true", "All the bacteria in your gut are harmful.", false, "Most are harmless or helpful, and you'd do worse without them."],
     ["fill", "Tiny finger-like bumps in the small intestine are called ___.", ["villi", "alveoli", "neurons"], "Alveoli are the air sacs in your lungs."],
-    ["match", "Match each nutrient to its main job.", [["Protein", "Build and repair"], ["Carbohydrate", "Ready energy"], ["Calcium", "Strong bones"]]] ] } ] },
+    ["match", "Match each nutrient to its main job.", [["Protein", "Build and repair"], ["Carbohydrate", "Ready energy"], ["Calcium", "Strong bones"]]] ] },
+  { t: "Drugs and the brain", d: "How they work, and why some are hard to stop", cards: [
+    ["Borrowing the brain's locks", "Drugs work because they resemble or affect the brain's own chemicals. Caffeine blocks the signal for tiredness. Opioids act where the body's natural painkillers do. A medicine and a poison may differ only in dose.", ["vs", ["Stimulants", "Speed signals up: caffeine, nicotine, cocaine"], ["Depressants", "Slow signals down: alcohol, sedatives"]]],
+    ["Why addiction takes hold", "Many addictive drugs cause a surge of dopamine, which teaches the brain to want them again. With repeated use it adapts, so more is needed and stopping feels awful. It's a health condition, not a weak character.", ["flow", ["Use", "Reward signal", "Tolerance", "Craving"]]],
+    ["Counting the harm", "Legal doesn't mean safe. Tobacco kills more than 7 million people a year, far more than all illegal drugs together. Mixing drugs, alcohol included, is especially risky. Addiction can be treated, and a doctor is a good first step.", ["bars", [["Tobacco", 7, "over 7 million a year"], ["Alcohol", 2.6, "about 2.6 million"], ["Illegal drugs", 0.6, "about 0.6 million"]]]] ],
+    qs: [
+    ["pick", "How does caffeine keep you awake?", ["It blocks the signal for tiredness", "It adds energy like food", "It cools the brain"], "It blocks receptors for a chemical called adenosine."],
+    ["true", "Alcohol is a stimulant.", false, "It's a depressant. It may feel lively at first because it lowers inhibitions."],
+    ["fill", "Needing more of a drug for the same effect is called ___.", ["tolerance", "allergy", "immunity"], "It makes overdose more likely, above all after a break."],
+    ["pick", "Which one causes the most deaths worldwide?", ["Tobacco", "Heroin", "Cannabis"], "Legal status tells you little about how harmful something is."],
+    ["pick", "Someone may have overdosed. What should you do first?", ["Call emergency services", "Let them sleep it off", "Give them coffee"], "Stay with them. In many places, naloxone can reverse an opioid overdose."] ] },
+  { t: "Vegan and pegan diets", d: "What they are, and what the evidence says", cards: [
+    ["Vegan, vegetarian, pegan", "Vegetarians don't eat meat or fish. Vegans avoid all animal products, including eggs and dairy, often for ethical reasons too. Pegan blends paleo and vegan: mostly plants, a little meat, few grains and little sugar.", ["vs", ["Vegan", "No animal products at all"], ["Pegan", "About three quarters plants, some meat"]]],
+    ["Why people choose them", "Common reasons are animals, health and the planet. Farming animals takes far more land and causes more emissions per gram of protein than growing beans does, with beef at the top.", ["bars", [["Beef, per 100 g protein", 50, "about 50 kg CO₂e"], ["Beans or peas", 1, "about 1 kg CO₂e"]]]],
+    ["Doing it well", "A well-planned vegan diet can be healthy, but needs vitamin B12 from supplements or fortified food. Iron, iodine and omega-3 deserve attention. Pegan is a newer label with little direct research.", ["big", "B12", "the vitamin that vegans need to add"]] ],
+    qs: [
+    ["pick", "What is the difference between vegan and vegetarian?", ["Vegans also avoid eggs and dairy", "Vegetarians also avoid bread", "Vegans may eat fish"], "Many vegans also avoid leather and wool."],
+    ["fill", "Vegans need a reliable source of vitamin ___.", ["B12", "C", "K"], "Plants don't provide it dependably."],
+    ["pick", "What does pegan combine?", ["Paleo and vegan", "Pescatarian and vegan", "Protein and vegan"], "The term was coined by the doctor Mark Hyman."],
+    ["order", "Put these in order of emissions per gram of protein, highest first.", ["Beef", "Pork", "Chicken", "Beans"], "Cattle produce methane, a powerful greenhouse gas."],
+    ["true", "Any vegan diet is automatically healthy.", false, "Crisps and fizzy drinks can be vegan. Quality and planning matter."] ] } ] },
 
 { id: "philosophy", name: "Philosophy", tag: "Big questions and better ways to ask them", c: "#7fd8cf", on: "#1a1440", lessons: [
   { t: "Asking like Socrates", d: "The power of a good question", cards: [
@@ -260,7 +411,47 @@ const TOPICS = [
     ["pick", "Which claim would an empiricist favour?", ["Knowledge comes from experience", "Knowledge is all inborn", "Nothing exists"], "Locke compared the newborn mind to a blank sheet."],
     ["pick", "What does the turkey story warn about?", ["Past patterns don't guarantee the future", "Farmers can't be trusted", "Birds can't count"], "This is known as the problem of induction."],
     ["match", "Match each thinker to a school.", [["Descartes", "Rationalism"], ["Hume", "Empiricism"], ["Epictetus", "Stoicism"]]],
-    ["true", "Descartes ended up doubting that he existed.", false, "His own existence was the one thing he couldn't doubt."] ] } ] },
+    ["true", "Descartes ended up doubting that he existed.", false, "His own existence was the one thing he couldn't doubt."] ] },
+  { t: "What is perfect?", d: "Does perfection exist?", cards: [
+    ["Plato's perfect circle", "Nobody has ever drawn a perfect circle, yet we all know what one is. Plato argued that perfect Forms exist beyond the physical world, and that real things are imperfect copies of them.", ["vs", ["The Form", "The perfect circle"], ["The copy", "Every circle ever drawn"]]],
+    ["Perfect for what?", "Aristotle's view was more practical. A thing is perfect when it's complete and does its job fully. A perfect knife cuts well. In this view, perfection depends on purpose.", ["flow", ["Purpose", "Fulfils it fully", "Complete"]]],
+    ["Beauty in flaws", "The Japanese idea of wabi-sabi finds beauty in things that are imperfect, worn and passing. Psychologists also warn that chasing perfection is tied to anxiety. Aiming for good and getting better may serve you more.", ["vs", ["Perfectionism", "Never good enough"], ["Healthy striving", "Good, and improving"]]] ],
+    qs: [
+    ["pick", "What are Plato's Forms?", ["Perfect ideals that real things imitate", "Papers to fill in", "Shapes carved in marble"], "Beauty, justice and the circle all have one, in his view."],
+    ["pick", "For Aristotle, when is a thing perfect?", ["When it fully serves its purpose", "When it costs the most", "When nobody has touched it"], "Perfection means completeness."],
+    ["fill", "Finding beauty in imperfection is called wabi-___.", ["sabi", "sushi", "zen"], "A mended, worn tea bowl is a classic example."],
+    ["true", "Perfectionism always improves people's lives.", false, "High standards can help, but harsh self-criticism is linked to stress and anxiety."],
+    ["match", "Match each view to its source.", [["Ideal Forms", "Plato"], ["Fulfilling a purpose", "Aristotle"], ["Beauty in flaws", "Wabi-sabi"]]] ] },
+  { t: "Wu-wei", d: "The art of not trying", cards: [
+    ["Effortless action", "Wu-wei is an idea at the heart of Taoism, from ancient China. It's often translated as non-action, but it means not forcing things: acting so naturally that it feels effortless.", ["vs", ["Forcing", "Rowing against the current"], ["Wu-wei", "Steering with the current"]]],
+    ["Be like water", "The Tao Te Ching, linked to the sage Laozi, praises water. It's soft and yields to everything, yet it wears away rock. The Tao, or Way, is the natural course of things.", ["flow", ["Soft", "Yielding", "Patient", "Wears away stone"]]],
+    ["The paradox", "Try hard to fall asleep and you'll stay awake. Zhuangzi tells of a cook whose knife never blunts, as he cuts where the gaps are. He reached that ease through years of practice. So first train, then let go.", ["flow", ["Practise", "Absorb the skill", "Let go", "Ease"]]] ],
+    qs: [
+    ["pick", "What does wu-wei really mean?", ["Acting without forcing", "Being lazy all day", "Winning at any cost"], "You still act, but in tune with the situation."],
+    ["fill", "Wu-wei is a central idea in ___.", ["Taoism", "Stoicism", "Hinduism"], "It also influenced Chinese art, politics and Zen."],
+    ["pick", "Which image does the Tao Te Ching use for quiet strength?", ["Water", "Iron", "Fire"], "Nothing is softer, yet nothing is better at wearing down what is hard."],
+    ["pick", "Which one is the best example of wu-wei?", ["A skilled dancer lost in the music", "A beginner gripping the pen tightly", "Someone ordering themselves to relax"], "Skill has become second nature."],
+    ["true", "Zhuangzi's cook became skilful without any practice.", false, "He describes years of work before cutting became effortless."] ] },
+  { t: "Death", d: "How we understand it, and live with it", g: 1, cards: [
+    ["What it is", "For most of history, death meant that the heart and breathing had stopped. Today doctors can sometimes restart them, so many countries also define death as the permanent loss of all brain function.", ["vs", ["Older definition", "Heart and breath stop"], ["Added since the 1960s", "Brain function is lost for good"]]],
+    ["Should we fear it?", "Epicurus said no: where death is, I am not, so there's nothing to suffer. Others reply that death is bad because of what it takes away. For Heidegger, knowing that we'll die can push us to live truly.", ["vs", ["Epicurus", "Nothing to fear"], ["The reply", "It takes away good things"]]],
+    ["Grief has no timetable", "The famous five stages were first described in people who were dying, not grieving. Research finds that grief varies widely and doesn't follow fixed steps. Company, ritual and talking help many people.", ["flow", ["Loss", "Grief, in your own way", "Life grows around it"]]] ],
+    qs: [
+    ["pick", "Why did the definition of death change in the 20th century?", ["Machines could keep hearts and lungs going", "People began to live for ever", "Hospitals ran out of space"], "Brain death became an important addition."],
+    ["pick", "What was Epicurus' argument?", ["We won't be there to suffer it", "Death can be avoided", "The gods will punish us"], "He wanted to free people from needless fear."],
+    ["true", "Everyone grieves in the same five stages.", false, "There's no correct order or schedule."],
+    ["fill", "The Mexican festival honouring the dead is the Day of the ___.", ["Dead", "Sun", "Stars"], "Families welcome back their loved ones with food, flowers and photos."],
+    ["pick", "What helps many grieving people?", ["Support from others", "Being told to move on", "Hiding all their feelings"], "If grief feels unbearable or won't ease, it's worth asking a professional for help."] ] },
+  { t: "-isms of thought", d: "Existentialism, nihilism and friends", cards: [
+    ["What does -ism mean?", "The ending -ism, from Greek, turns a word into a belief, practice or movement. Philosophy is full of them. They're handy labels, but real thinkers rarely fit neatly inside one.", ["flow", ["Ideal", "+ ism", "Idealism"]]],
+    ["Is there a meaning?", "Nihilism says that life has no built-in meaning. Existentialists such as Sartre reply that we have to create our own. Camus, writing on the absurd, said to live fully in spite of it.", ["vs", ["Nihilism", "There's no meaning"], ["Existentialism", "So make your own"]]],
+    ["How should we live?", "Hedonism puts pleasure first, though Epicurus meant calm and friendship, not excess. Altruism puts others first. Pragmatism asks which ideas work in practice.", ["flow", ["Hedonism: pleasure", "Altruism: others", "Pragmatism: what works"]]] ],
+    qs: [
+    ["match", "Match each -ism to its core idea.", [["Nihilism", "Nothing has built-in meaning"], ["Hedonism", "Pleasure is the main good"], ["Altruism", "Others come first"]]],
+    ["pick", "What would an existentialist say?", ["You create your own meaning", "Your fate is written in the stars", "Only money matters"], "Sartre wrote that existence precedes essence."],
+    ["fill", "Judging ideas by how well they work is ___.", ["pragmatism", "pessimism", "pacifism"], "William James was one of its best-known supporters."],
+    ["true", "Epicurus recommended endless feasting.", false, "He praised simple food, friends and peace of mind."],
+    ["pick", "Which writer is most linked with the absurd?", ["Albert Camus", "Karl Marx", "John Locke"], "He pictured Sisyphus, forever rolling his rock uphill, as happy."] ] } ] },
 
 { id: "physics", name: "Physics", tag: "The rules behind everything that moves", c: "#ffa02e", on: "#1a1440", lessons: [
   { t: "Newton's laws", d: "Three rules for motion", cards: [
@@ -302,7 +493,27 @@ const TOPICS = [
     ["pick", "What builds up when many single electrons pass through two slits?", ["A wave pattern", "One bright spot", "Nothing at all"], "Each electron lands in one place, but the overall pattern is wave-like."],
     ["true", "Better instruments will one day beat the uncertainty principle.", false, "The limit is in nature itself, not in the equipment."],
     ["pick", "Which technology depends on quantum physics?", ["Lasers", "Bicycles", "Windmills"], "So do transistors, LEDs and MRI scanners."],
-    ["true", "Electrons in an atom can have any energy at all.", false, "Only certain levels are allowed, which is why each element glows in its own colours."] ] } ] },
+    ["true", "Electrons in an atom can have any energy at all.", false, "Only certain levels are allowed, which is why each element glows in its own colours."] ] },
+  { t: "Nikola Tesla", d: "The inventor who lit the world", cards: [
+    ["A mind full of machines", "Tesla was born in 1856 to a Serbian family in what is now Croatia. He moved to New York in 1884 and briefly worked for Thomas Edison. He's best known for his motor that ran on alternating current.", ["big", "1856 to 1943", "Tesla's life"]],
+    ["The war of the currents", "Edison backed direct current, or DC, which was hard to send far. Tesla and Westinghouse backed alternating current, or AC, whose voltage is easy to change for long distances. AC won, and still feeds your sockets.", ["vs", ["DC", "Flows one way, as from a battery"], ["AC", "Switches direction many times a second"]]],
+    ["Genius and legend", "Tesla also worked on radio, remote control and wireless power. His giant tower at Wardenclyffe was never finished, and he died in debt. Many wild claims about him online have no evidence behind them.", ["flow", ["AC motor", "Tesla coil", "Radio control", "Unfinished tower"]]] ],
+    qs: [
+    ["fill", "Tesla championed ___ current.", ["alternating", "direct", "static"], "His motor made AC useful for industry as well as lighting."],
+    ["pick", "Why did AC win?", ["It's easier to send over long distances", "It's completely safe to touch", "It needs no wires"], "Transformers raise its voltage, which cuts losses along the line."],
+    ["pick", "Who was Tesla's great rival in the war of the currents?", ["Thomas Edison", "Albert Einstein", "Isaac Newton"], "George Westinghouse was on Tesla's side."],
+    ["true", "Tesla died a very rich man.", false, "He spent his last years in New York hotels, short of money."],
+    ["pick", "What is named after him in physics?", ["The unit of magnetic field strength", "The unit of temperature", "A planet"], "Hospital MRI scanners are often 1.5 or 3 tesla."] ] },
+  { t: "Quantum puzzles", d: "A cat, two linked particles and a new computer", cards: [
+    ["Many states at once", "Before it's measured, a quantum particle can be in a superposition, a blend of possible states. Measure it and you get one result. The theory gives only the odds of each.", ["flow", ["Superposition", "Measurement", "One result"]]],
+    ["Schrödinger's cat", "In 1935 Erwin Schrödinger imagined a cat whose life hangs on one atom. Must it be both alive and dead until we look? He meant to show how odd the theory sounds for everyday things, not to describe a real cat.", ["vs", ["Tiny particle", "Blends of states are real"], ["Actual cat", "We never see such a blend"]]],
+    ["Linked at a distance", "Entangled particles give matching results however far apart they are. That can't be used to send a message faster than light. Quantum computers use entanglement and superposition for certain special problems.", ["vs", ["Bit", "0 or 1"], ["Qubit", "A blend of 0 and 1"]]] ],
+    qs: [
+    ["fill", "A blend of possible states is called a ___.", ["superposition", "supernova", "supercontinent"], "It lasts until the particle is measured or disturbed."],
+    ["pick", "Why did Schrödinger invent his cat story?", ["To show how strange the theory seemed", "To test a new medicine", "To describe a real experiment"], "No cat was ever put in the box."],
+    ["true", "Entanglement lets us send messages faster than light.", false, "Each side sees random results. The pattern appears only when they compare notes."],
+    ["pick", "What is the quantum version of a bit called?", ["A qubit", "A quark", "A quasar"], "A quark is a particle, and a quasar is a very bright galaxy core."],
+    ["true", "A quantum computer is faster at every task.", false, "It promises speed only for certain problems, such as simulating molecules."] ] } ] },
 
 { id: "art", name: "Art", tag: "How to look, and what artists were up to", c: "#3348e0", on: "#ffffff", lessons: [
   { t: "Learning to look", d: "What to notice in any picture", cards: [
@@ -344,7 +555,17 @@ const TOPICS = [
     ["pick", "Who were the Medici?", ["A powerful family that funded art", "A group of rebel painters", "Makers of fine brushes"], "Their fortune came largely from banking in Florence."],
     ["match", "Match each work to its artist.", [["Mona Lisa", "Leonardo"], ["David", "Michelangelo"], ["The School of Athens", "Raphael"]]],
     ["pick", "What is sfumato?", ["Soft, smoky blending of tones", "Painting on wet plaster", "Carving in marble"], "Look at the corners of the Mona Lisa's mouth. Painting on wet plaster is fresco."],
-    ["true", "Renaissance artists usually painted whatever they liked, then looked for a buyer.", false, "Major works were mostly commissioned, often with a detailed contract."] ] } ] },
+    ["true", "Renaissance artists usually painted whatever they liked, then looked for a buyer.", false, "Major works were mostly commissioned, often with a detailed contract."] ] },
+  { t: "What does art mean?", d: "Who decides, and how to find it", cards: [
+    ["Art without an artist's note", "Does a work mean what the artist intended, or what you see in it? In 1967 Roland Barthes argued that once a work is out in the world, its meaning is made by the audience.", ["vs", ["Artist's intention", "What was meant"], ["Viewer's response", "What you find"]]],
+    ["Reading symbols", "Older paintings are full of signs their first viewers knew. A skull means that life is short. A dog often stands for loyalty. A lily suggests purity. Learning a few opens up a whole museum.", ["flow", ["Skull: death", "Dog: loyalty", "Lily: purity"]]],
+    ["Why make it at all?", "People have made art to worship, remember, protest, show off, comfort and play. Picasso's Guernica, from 1937, cried out against the bombing of a town. Try three questions: what do I see, what do I feel, and why?", ["flow", ["What do I see?", "What do I feel?", "Why?"]]] ],
+    qs: [
+    ["match", "Match each symbol to its usual meaning.", [["Skull", "Life is short"], ["Dog", "Loyalty"], ["Scales", "Justice"]]],
+    ["pick", "What did Barthes argue?", ["The audience makes the meaning", "Only the artist knows the meaning", "Art should have no meaning"], "His essay is called The Death of the Author."],
+    ["fill", "Picasso's great anti-war painting is ___.", ["Guernica", "Sunflowers", "The Scream"], "It responds to the bombing of a Basque town in 1937."],
+    ["true", "There's only one correct meaning for each artwork.", false, "Some readings have better evidence than others, but several can be good."],
+    ["pick", "What is the best first step with a puzzling artwork?", ["Describe what you actually see", "Read the price tag", "Decide if it's good"], "Looking closely gives you something to reason from."] ] } ] },
 
 { id: "computers", name: "Computers", tag: "What's going on behind the screen", c: "#8ccaff", on: "#1a1440", lessons: [
   { t: "Ones and zeros", d: "How everything becomes numbers", cards: [
@@ -386,7 +607,27 @@ const TOPICS = [
     ["pick", "Why shouldn't you reuse a password?", ["One leak exposes all your accounts", "Sites don't allow it", "It wears out"], "Attackers try leaked passwords on lots of other sites."],
     ["true", "A site with https is always trustworthy.", false, "It only means that the connection is encrypted. Scam sites can have it too."],
     ["fill", "A code from your phone as well as a password is ___ authentication.", ["two-factor", "double-click", "open-source"], "A thief then needs more than just your password."],
-    ["match", "Match each term to its meaning.", [["Phishing", "Tricking you with fake messages"], ["Encryption", "Scrambling data with a key"], ["Malware", "Software meant to harm"]]] ] } ] },
+    ["match", "Match each term to its meaning.", [["Phishing", "Tricking you with fake messages"], ["Encryption", "Scrambling data with a key"], ["Malware", "Software meant to harm"]]] ] },
+  { t: "AI today", d: "What it can do, and what to ask of it", cards: [
+    ["How we got here", "The term artificial intelligence dates from the 1950s. Progress came in waves of hype and disappointment. Large amounts of data, faster chips and a design called the transformer, from 2017, brought today's chatbots.", ["flow", ["1950s: the name", "1997: chess champion beaten", "2017: transformers", "2022: ChatGPT"]]],
+    ["Narrow and general", "Today's systems can write, translate, code and spot patterns in scans. Artificial general intelligence would match people across nearly any task. Experts disagree on when it will come, or if it will.", ["vs", ["Today's AI", "Strong at many tasks, patchy at others"], ["General AI", "Would match people almost everywhere"]]],
+    ["Questions worth asking", "Who is responsible when it goes wrong? Whose work was it trained on? What happens to jobs? Is that video real? And how do we make sure that powerful systems do what people actually want?", ["flow", ["Safety", "Fairness", "Jobs", "Truth"]]] ],
+    qs: [
+    ["order", "Put these in order.", ["The term AI is coined", "Computer beats chess champion", "Transformer design published", "ChatGPT released"], "1950s, 1997, 2017 and 2022."],
+    ["pick", "What would \"general\" AI mean?", ["Matching people at nearly any task", "Being sold in every shop", "Working only for the army"], "Definitions vary, which is one reason why forecasts do too."],
+    ["fill", "A realistic fake video made with AI is called a ___.", ["deepfake", "deep dive", "screensaver"], "Check where a clip comes from before you share it."],
+    ["true", "A chatbot looks up every answer in a database of facts.", false, "By default it generates text from learned patterns. Some can also search the web."],
+    ["pick", "What is the \"alignment\" problem?", ["Making AI do what people really want", "Lining up computer chips", "Fixing crooked text"], "A system can follow instructions and still miss the point."] ] },
+  { t: "Homo Deus", d: "Harari's book on where humans may be heading", cards: [
+    ["The big idea", "In Homo Deus, published in Hebrew in 2015 and in English in 2016, historian Yuval Noah Harari argues that humans have greatly reduced famine, plague and war. He asks what we'll aim for next.", ["vs", ["Old goals", "Survive famine, plague and war"], ["New goals", "Long life, happiness, godlike power"]]],
+    ["From Sapiens to Deus", "Homo deus means \"god man\". Harari imagines people upgrading themselves with biotechnology and computers. A danger he sees is that only the rich could afford it, splitting humanity in two.", ["flow", ["Homo sapiens", "Biotech and AI", "Homo deus?"]]],
+    ["Trusting the data", "He describes a possible new belief, dataism, in which algorithms know us better than we know ourselves. Critics find his claims too sweeping. He says they're possibilities to discuss, not prophecies.", ["vs", ["Harari", "Algorithms may take over our choices"], ["Critics", "Too sweeping, too certain"]]] ],
+    qs: [
+    ["pick", "Who wrote Homo Deus?", ["Yuval Noah Harari", "Stephen Hawking", "Isaac Asimov"], "His earlier bestseller was Sapiens."],
+    ["fill", "Homo deus means \"___ man\".", ["god", "wise", "working"], "Homo sapiens means wise man."],
+    ["pick", "What does Harari warn that upgrades could cause?", ["A deep split between rich and poor", "The return of the dinosaurs", "The end of all music"], "Biological inequality could be harder to undo than economic inequality."],
+    ["fill", "Faith in data and algorithms is what he calls ___.", ["dataism", "Taoism", "dadaism"], "Dadaism was an art movement."],
+    ["true", "Harari presents the book as a certain prediction.", false, "He calls the scenarios possibilities, and hopes that discussing them can change them."] ] } ] },
 
 { id: "earth", name: "Planet Earth", tag: "Moving continents, living forests, changing climate", c: "#1f6b45", on: "#ffffff", lessons: [
   { t: "Moving continents", d: "The ground isn't as still as it seems", cards: [
@@ -460,7 +701,17 @@ const TOPICS = [
     ["fill", "Inventing music on the spot is called ___.", ["improvisation", "orchestration", "notation"], "It's central to jazz, but found in music all over the world."],
     ["pick", "What did early hip-hop DJs stretch out for dancers?", ["The drum break", "The final chorus", "The guitar solo"], "Switching between two copies of a record kept the break going."],
     ["match", "Match each style to a birthplace.", [["Jazz", "New Orleans"], ["Hip-hop", "The Bronx"], ["Reggae", "Jamaica"]]],
-    ["true", "The blues had a big influence on rock and roll.", true, "Early rock and roll borrowed its chord patterns and singing style."] ] } ] },
+    ["true", "The blues had a big influence on rock and roll.", true, "Early rock and roll borrowed its chord patterns and singing style."] ] },
+  { t: "Why music moves us", d: "Chills, memories and dancing", cards: [
+    ["Expect, wait, reward", "Your brain constantly guesses what comes next. Songs play with that, building tension and then releasing it. When a favourite passage gives you chills, the brain's reward system releases dopamine.", ["flow", ["Expect", "Tension", "Release", "Pleasure"]]],
+    ["The soundtrack of your teens", "People tend to remember most strongly the music they heard between about 10 and 30. It's tied to first loves, friends and finding out who you are. Familiar songs can reach even some people with dementia.", ["big", "10 to 30", "the ages whose songs stay with us most"]],
+    ["Moving together", "Every known culture has music. Singing or dancing in time makes people feel closer and more willing to cooperate. That may be one reason why music exists at all.", ["flow", ["Shared beat", "Moving together", "Feeling close"]]] ],
+    qs: [
+    ["pick", "What gives a favourite song its thrill?", ["Building up and meeting expectations", "Being as loud as possible", "Having no pattern"], "Too predictable is dull, and too random is confusing."],
+    ["fill", "The brain chemical linked to musical chills is ___.", ["dopamine", "melatonin", "insulin"], "It's also involved in the pleasure of food."],
+    ["true", "Some cultures have no music at all.", false, "Music has been found in every known society."],
+    ["pick", "Which songs do people tend to remember best?", ["Those from their youth", "Those from last week", "Those from their sixties"], "Researchers call it the reminiscence bump."],
+    ["true", "Moving in time with others can make people feel closer.", true, "Studies find it even with strangers."] ] } ] },
 
 { id: "language", name: "Language", tag: "How words work, spread and change", c: "#ffb7a1", on: "#1a1440", lessons: [
   { t: "How we got words", d: "The human talent for talking", cards: [
@@ -492,7 +743,17 @@ const TOPICS = [
     ["match", "Match each word to the language it came from.", [["Algebra", "Arabic"], ["Tsunami", "Japanese"], ["Chocolate", "Nahuatl"]]],
     ["true", "Dialects are just standard speech with mistakes.", false, "They follow regular rules. The standard form is one variety that gained prestige."],
     ["fill", "Studying how people really speak is called a ___ approach.", ["descriptive", "corrective", "creative"], "Prescriptive rules say how people ought to speak."],
-    ["pick", "Which languages change over time?", ["All living languages", "Only unwritten ones", "Only English"], "Writing may slow some changes, but it doesn't stop them."] ] } ] },
+    ["pick", "Which languages change over time?", ["All living languages", "Only unwritten ones", "Only English"], "Writing may slow some changes, but it doesn't stop them."] ] },
+  { t: "Etymology", d: "Word detectives at work", cards: [
+    ["Every word has a past", "Etymology is the study of where words come from. \"Muscle\" comes from the Latin for little mouse, perhaps because a flexing muscle looks like one under the skin.", ["flow", ["Latin mus, mouse", "musculus, little mouse", "muscle"]]],
+    ["Learn the parts", "Many words are built from Greek and Latin pieces. If tele means far and phone means sound, a telephone is far sound. Know a few dozen parts and you can work out thousands of words.", ["vs", ["bio + logy", "Life + study"], ["geo + graphy", "Earth + writing"]]],
+    ["Beware of a good story", "Neat tales about word origins are often false. \"Posh\" doesn't come from \"port out, starboard home\". There's no record of that phrase in use. Etymologists look for the earliest written evidence.", ["vs", ["Folk etymology", "A charming story"], ["Real etymology", "Dated written evidence"]]] ],
+    qs: [
+    ["fill", "\"Muscle\" comes from the Latin for little ___.", ["mouse", "muffin", "mountain"], "In several other languages too, the words are related."],
+    ["match", "Match each word part to its meaning.", [["Tele", "Far"], ["Bio", "Life"], ["Geo", "Earth"]]],
+    ["pick", "If philo means love and sophia means wisdom, what is philosophy?", ["Love of wisdom", "Study of love", "Fear of wisdom"], "Philadelphia means brotherly love, from the same root."],
+    ["true", "\"Posh\" stands for \"port out, starboard home\".", false, "It's a popular story with no evidence. The real origin is uncertain."],
+    ["pick", "What do etymologists trust most?", ["Early written evidence", "The funniest explanation", "Whatever is most repeated"], "Origins that spell out an acronym are especially suspect."] ] } ] },
 
 { id: "maths", name: "Maths", tag: "Beautiful ideas, with no homework", c: "#18305f", on: "#ffffff", lessons: [
   { t: "Zero and infinity", d: "Two ideas that changed counting", cards: [
@@ -524,7 +785,27 @@ const TOPICS = [
     ["true", "If two things rise together, one must cause the other.", false, "A third factor may drive both, or it may be coincidence."],
     ["fill", "The middle value in an ordered list is the ___.", ["median", "mean", "mode"], "The mode is the most common value."],
     ["pick", "\"Risk doubles\" in a headline. What should you ask first?", ["What was the risk to begin with?", "Who took the photo?", "Is the number even?"], "Double a tiny risk is often still tiny."],
-    ["pick", "Which is the likeliest reason that children with bigger feet read better?", ["They're older", "Feet help reading", "Reading grows feet"], "Age drives both, so it's a hidden third factor."] ] } ] },
+    ["pick", "Which is the likeliest reason that children with bigger feet read better?", ["They're older", "Feet help reading", "Reading grows feet"], "Age drives both, so it's a hidden third factor."] ] },
+  { t: "What is infinity?", d: "A hotel that's full, but never too full", cards: [
+    ["Endless, not just big", "A trillion is no closer to infinity than one is. Infinity isn't a place at the end of the numbers. It means that there's no end. Aristotle separated a process that never stops from a finished infinite thing.", ["vs", ["Potential infinity", "Counting that never stops"], ["Actual infinity", "All of the numbers at once"]]],
+    ["Hilbert's hotel", "Picture a hotel with infinitely many rooms, all full. A new guest arrives. Ask everyone to move up one room, and room 1 is free. Infinity plus one is still infinity.", ["flow", ["All rooms full", "Everyone moves up one", "Room 1 is free"]]],
+    ["Is anything truly infinite?", "In maths, yes. In nature, we don't know. Space may go on for ever, or not. Physicists who find an infinity in their sums often take it as a sign that a theory has broken down.", ["vs", ["In maths", "Infinity is well defined"], ["In nature", "Nobody knows"]]] ],
+    qs: [
+    ["true", "A trillion is closer to infinity than ten is.", false, "However far you go, there's just as endless a way ahead."],
+    ["pick", "How does the full hotel fit one more guest?", ["Everyone moves up one room", "Someone sleeps in the lobby", "It builds another floor"], "It works because there's no last room."],
+    ["pick", "Which set is bigger, all whole numbers or just the even ones?", ["They're the same size", "All whole numbers", "The even ones"], "You can pair each number with its double, with none left over."],
+    ["fill", "The mathematician who compared sizes of infinity was Georg ___.", ["Cantor", "Hegel", "Handel"], "Many colleagues rejected his ideas at first."],
+    ["true", "We know for certain that the universe is infinite.", false, "Measurements fit an infinite universe, but also a very large finite one."] ] },
+  { t: "Pythagoras, pi and primes", d: "Three ideas worth knowing", cards: [
+    ["Pythagoras", "In a triangle with a right angle, the squares of the two short sides add up to the square of the longest. Babylonians knew the pattern over a thousand years before Pythagoras. It's how we work out distances.", ["big", "3² + 4² = 5²", "9 + 16 = 25"]],
+    ["Pi", "Measure round any circle, divide by the distance across it, and you always get about 3.14159. The digits of pi go on for ever without settling into a repeating pattern.", ["bars", [["Across", 1, "1"], ["Around", 3.14, "about 3.14"]]]],
+    ["Primes", "A prime can be divided only by 1 and itself: 2, 3, 5, 7, 11 and so on. Euclid proved that they never run out. Multiplying two huge primes is easy, but undoing it is very hard, which helps to protect data online.", ["vs", ["Easy", "Multiply two huge primes"], ["Very hard", "Find them again from the answer"]]] ],
+    qs: [
+    ["pick", "A right-angled triangle has short sides of 3 and 4. How long is the longest?", ["5", "7", "12"], "9 plus 16 is 25, and the square root of 25 is 5."],
+    ["fill", "The distance round a circle divided by the distance across is ___.", ["pi", "phi", "e"], "It's the same for every circle."],
+    ["pick", "Which of these is a prime number?", ["13", "9", "15"], "9 is 3 times 3, and 15 is 3 times 5."],
+    ["true", "There's a largest prime number.", false, "Euclid proved over 2,000 years ago that there are endlessly many."],
+    ["true", "The number 1 is a prime.", false, "A prime has exactly two divisors. The number 1 has only one."] ] } ] },
 
 { id: "chemistry", name: "Chemistry", tag: "What everything is made of, and how it changes", c: "#d8e34a", on: "#1a1440", lessons: [
   { t: "Atoms", d: "The building blocks of stuff", cards: [
@@ -588,7 +869,17 @@ const TOPICS = [
     ["order", "Put these events in order.", ["Otters are hunted", "Urchins multiply", "Kelp is overgrazed", "Fish lose their shelter"], "One loss ripples through the whole community."],
     ["fill", "A species with an unusually big influence is a ___ species.", ["keystone", "capstone", "milestone"], "The name comes from the stone that holds an arch together."],
     ["true", "In a mutualism, both species benefit.", true, "In parasitism, one gains and the other is harmed."],
-    ["match", "Match each relationship to an example.", [["Mutualism", "Bee and flower"], ["Parasitism", "Tick and deer"], ["Predation", "Owl and mouse"]]] ] } ] },
+    ["match", "Match each relationship to an example.", [["Mutualism", "Bee and flower"], ["Parasitism", "Tick and deer"], ["Predation", "Owl and mouse"]]] ] },
+  { t: "Ornithology", d: "The science of birds", cards: [
+    ["Living dinosaurs", "Birds are descended from small feathered dinosaurs, so scientists count them as dinosaurs themselves. There are about 11,000 species, from the bee hummingbird, at around 2 grams, to the ostrich, at over 100 kilograms.", ["big", "11,000", "species of birds, roughly"]],
+    ["Built to fly", "Hollow but strong bones, light beaks and stiff feathers help birds to fly. Air flows through their lungs in one direction, so they get plenty of oxygen, even when flying high over mountains.", ["vs", ["Feathers for flight", "Stiff and shaped like a wing"], ["Feathers for warmth", "Soft and fluffy down"]]],
+    ["Champion travellers", "Arctic terns fly from the Arctic to the Antarctic and back every year. Birds find their way by the Sun, the stars, landmarks and Earth's magnetic field. Watching birds is a science that anyone can join.", ["flow", ["Arctic summer", "Fly south", "Antarctic summer", "Fly north"]]] ],
+    qs: [
+    ["fill", "An ornithologist studies ___.", ["birds", "bones", "bees"], "The Greek word ornis means bird."],
+    ["true", "Birds are living dinosaurs.", true, "They come from the same group as Velociraptor."],
+    ["pick", "Which bird travels between the Arctic and the Antarctic each year?", ["The Arctic tern", "The robin", "The ostrich"], "It sees more daylight than any other animal."],
+    ["pick", "What do birds use to find their way?", ["Sun, stars and Earth's magnetic field", "Only their sense of smell", "The sound of aeroplanes"], "They combine several senses."],
+    ["match", "Match each bird to its claim to fame.", [["Ostrich", "Largest living bird"], ["Peregrine falcon", "Fastest dive"], ["Emperor penguin", "Breeds in Antarctic winter"]]] ] } ] },
 
 { id: "society", name: "Power and politics", tag: "Who gets to decide, and what keeps them in check", c: "#d62839", on: "#ffffff", lessons: [
   { t: "Kinds of government", d: "Who holds power, and why people accept it", cards: [
@@ -620,6 +911,360 @@ const TOPICS = [
     ["pick", "A party wins 20% of votes in a proportional system. About how many seats does it get?", ["20%", "None", "50%"], "Many countries also set a minimum share, such as 5%."],
     ["fill", "Parties that join together to govern form a ___.", ["coalition", "constitution", "monarchy"], "They're common in proportional systems."],
     ["pick", "What did Arrow prove?", ["No ranked system meets every fairness rule", "Voting is pointless", "Two parties are best"], "It's called Arrow's impossibility theorem."],
-    ["order", "Put these in order, starting with an election campaign.", ["Parties campaign", "People vote", "Votes are counted", "A government forms"], "In proportional systems, the last step can take weeks."] ] } ] }
+    ["order", "Put these in order, starting with an election campaign.", ["Parties campaign", "People vote", "Votes are counted", "A government forms"], "In proportional systems, the last step can take weeks."] ] },
+  { t: "What is power?", d: "How some people get others to do things", cards: [
+    ["Three faces of power", "Power can be winning a decision. It can be keeping an issue off the agenda. Or it can be shaping what people want, so that they never object. The last is the hardest to see.", ["flow", ["Win the vote", "Set the agenda", "Shape what people want"]]],
+    ["Force or authority", "Max Weber asked why people obey without being forced. He named three sources of authority: tradition, a leader's charisma, and legal rules. People obey an office, not just the person who holds it.", ["flow", ["Tradition", "Charisma", "Legal rules"]]],
+    ["Hard and soft", "A country can push with armies and money, or attract with its culture and values. Joseph Nye called the second soft power. Ordinary people have power too, when enough of them act together.", ["vs", ["Hard power", "Force and payment"], ["Soft power", "Attraction and example"]]] ],
+    qs: [
+    ["pick", "Which is an example of soft power?", ["Films that make people admire a country", "A naval blockade", "Trade sanctions"], "It works through attraction, not pressure."],
+    ["match", "Match each source of authority to an example.", [["Tradition", "A hereditary king"], ["Charisma", "An inspiring rebel leader"], ["Legal rules", "An elected mayor"]]],
+    ["fill", "\"Power tends to ___,\" wrote Lord Acton.", ["corrupt", "vanish", "improve"], "He went on: \"and absolute power corrupts absolutely.\""],
+    ["pick", "A committee never lets a topic be discussed. What kind of power is that?", ["Setting the agenda", "Winning the vote", "Using charisma"], "Nothing is decided, so it's easy to miss."],
+    ["true", "People without high office have no power.", false, "Strikes, boycotts and mass protest have changed laws and toppled rulers."] ] },
+  { t: "The big -isms", d: "Capitalism, socialism, fascism and more", cards: [
+    ["Who owns what?", "Under capitalism, businesses are mostly private and markets set prices. Socialism wants key resources to be owned or controlled by society. Communism aims at a classless society with shared ownership. Most countries mix elements.", ["vs", ["Capitalism", "Private ownership, markets"], ["Socialism", "Social ownership or control"]]],
+    ["How free should people be?", "Liberalism puts individual rights first. Conservatism values tradition and gradual change. Anarchism wants to do without the state. Words shift by country: liberal means different things in the US and in Europe.", ["flow", ["Liberalism: rights", "Conservatism: tradition", "Anarchism: no state"]]],
+    ["When the state is everything", "Fascism glorifies the nation and a strong leader, and crushes opposition. It arose in Italy under Mussolini. Totalitarian states of different kinds have tried to control every part of life.", ["vs", ["Nationalism", "Loyalty to the nation"], ["Fascism", "Nation above all, dissent crushed"]]] ],
+    qs: [
+    ["match", "Match each -ism to its core idea.", [["Capitalism", "Private ownership"], ["Liberalism", "Individual rights"], ["Anarchism", "No state"]]],
+    ["pick", "Where did fascism first take power?", ["Italy", "Spain", "Japan"], "Mussolini became prime minister in 1922."],
+    ["true", "Most countries have economies that mix markets and public services.", true, "Pure versions of any system are rare."],
+    ["fill", "Equal rights for women is the aim of ___.", ["feminism", "federalism", "formalism"], "Its first great campaigns were for the vote."],
+    ["pick", "What does conservatism usually stress?", ["Tradition and gradual change", "The end of private property", "Rule by scientists"], "Edmund Burke is often seen as a founding thinker."] ] } ] },
+
+{ id: "wars", name: "World wars", tag: "How the world went to war twice, and tried to make peace", c: "#3d4a3a", on: "#ffffff", lessons: [
+  { t: "The First World War", d: "How one shooting led to a world war", g: 1, cards: [
+    ["A chain of alliances", "On 28 June 1914 a Bosnian Serb shot Archduke Franz Ferdinand, heir to Austria-Hungary, in Sarajevo. Within weeks, alliances and rival ambitions had pulled most of Europe's great powers into war.", ["flow", ["Assassination in Sarajevo", "Austria attacks Serbia", "Alliances join in", "World war"]]],
+    ["Two sides", "The Allies included France, Britain, Russia and later Italy and the United States. The Central Powers were Germany, Austria-Hungary, the Ottoman Empire and Bulgaria.", ["vs", ["Allies", "France, Britain, Russia, Italy, US, Japan"], ["Central Powers", "Germany, Austria-Hungary, Ottomans, Bulgaria"]]],
+    ["Stuck in the mud", "In the west, machine guns and artillery made attacking deadly, so armies dug trenches that barely moved for years. Around 9 to 10 million soldiers died. The guns stopped on 11 November 1918.", ["big", "1914 to 1918", "four years of war"]] ],
+    qs: [
+    ["pick", "Whose assassination set off the crisis?", ["Archduke Franz Ferdinand", "Tsar Nicholas II", "Kaiser Wilhelm II"], "He was heir to the throne of Austria-Hungary."],
+    ["pick", "Which country fought with the Central Powers?", ["The Ottoman Empire", "Italy", "Japan"], "Italy and Japan were both on the Allied side in this war."],
+    ["fill", "Fighting on the Western Front was mostly ___ warfare.", ["trench", "naval", "desert"], "Defensive weapons were so strong that armies had to dig in."],
+    ["order", "Put these events in order.", ["Franz Ferdinand is shot", "Germany invades Belgium", "The United States joins", "The armistice"], "June 1914, August 1914, April 1917 and November 1918."],
+    ["true", "Russia fought on until the armistice in 1918.", false, "After the 1917 revolutions it left the war, with a separate peace in March 1918."] ] },
+  { t: "The Treaty of Versailles", d: "The peace that didn't last", cards: [
+    ["Peace in a palace", "The treaty with Germany was signed at Versailles, near Paris, on 28 June 1919, five years to the day after Sarajevo. Other treaties dealt with Germany's allies.", ["big", "28 June 1919", "the Treaty of Versailles is signed"]],
+    ["What Germany lost", "Germany gave up land and all its colonies, and its army was capped at 100,000. It had to accept responsibility for the war's damage and pay reparations. Many Germans felt humiliated.", ["flow", ["Land lost", "Army cut", "Blame accepted", "Payments owed"]]],
+    ["A new map and a weak League", "Old empires broke up, and countries such as Poland and Czechoslovakia appeared. A League of Nations was set up to prevent wars, but the United States never joined and it had no army.", ["vs", ["The hope", "Nations settle disputes by talking"], ["The problem", "No army and key powers missing"]]] ],
+    qs: [
+    ["fill", "The treaty was signed in the palace of ___.", ["Versailles", "Buckingham", "Potsdam"], "Germany's empire had been proclaimed in the same hall in 1871."],
+    ["pick", "What did the treaty do to Germany's army?", ["Limited it to 100,000 men", "Merged it with France's army", "Left it unchanged"], "It also banned tanks and an air force."],
+    ["true", "The United States was a leading member of the League of Nations.", false, "President Wilson championed it, but the US Senate refused to join."],
+    ["pick", "Do historians think that the treaty alone caused the Second World War?", ["No, it was one factor among several", "Yes, nearly all of them do", "No, it had nothing to do with it"], "The Great Depression, weak responses and Hitler's own aims mattered greatly."],
+    ["match", "Match each empire to what followed.", [["Austria-Hungary", "Split into new states"], ["Ottoman Empire", "Turkey and mandates"], ["Russian Empire", "Soviet Union"]]] ] },
+  { t: "The rise of the Nazis", d: "How a democracy was dismantled", g: 1, cards: [
+    ["Out of crisis", "The Nazi Party was small until the Great Depression left millions of Germans jobless. Hitler blamed Jews, communists and the Versailles treaty, and promised to restore national pride.", ["bars", [["1928 election", 2.6, "2.6%"], ["July 1932 election", 37.3, "37.3%"]]]],
+    ["From chancellor to dictator", "The Nazis never won a majority in a free election. Conservatives thought they could control Hitler, and he was made chancellor in January 1933. Within months he had emergency powers and had banned other parties.", ["flow", ["Chancellor", "Reichstag fire", "Enabling Act", "One-party state"]]],
+    ["Rule by fear and lies", "Propaganda filled radio, schools and cinema. Opponents were sent to camps. The Nuremberg Laws of 1935 stripped Jews of citizenship. Racism was at the heart of Nazi beliefs from the start.", ["vs", ["Propaganda", "Controls what people hear"], ["Terror", "Silences those who object"]]] ],
+    qs: [
+    ["pick", "What most helped the Nazis grow after 1929?", ["Mass unemployment in the Depression", "A victory in a foreign war", "The support of the Soviet Union"], "Their vote rose from under 3% to over 37% in four years."],
+    ["true", "Hitler was made chancellor after winning over half the votes.", false, "He was appointed. The Nazis' best free result was about 37%."],
+    ["order", "Put these steps in order.", ["Hitler becomes chancellor", "Reichstag fire", "Enabling Act", "Nuremberg Laws"], "January, February and March 1933, then September 1935."],
+    ["fill", "The Enabling Act let Hitler make laws without ___.", ["parliament", "money", "the army"], "It ended democracy in Germany by a vote held under threats."],
+    ["pick", "What did the Nuremberg Laws do?", ["Took citizenship from Jews", "Gave workers the vote", "Ended the First World War"], "They made persecution part of the law."] ] },
+  { t: "The Second World War", d: "The deadliest conflict in history", g: 1, cards: [
+    ["War spreads", "Germany invaded Poland on 1 September 1939. By mid-1940 it had taken much of western Europe. In 1941 it attacked the Soviet Union, and Japan, already at war in China, attacked the US and European colonies.", ["flow", ["Poland 1939", "France 1940", "USSR 1941", "Pacific 1941"]]],
+    ["The tide turns", "In 1942 and 1943 the Axis was stopped at Midway, El Alamein and Stalingrad. In June 1944 the Allies landed in Normandy while Soviet armies pushed from the east.", ["vs", ["Main Allies", "Britain, Soviet Union, US, China"], ["Main Axis powers", "Germany, Italy, Japan"]]],
+    ["A cost beyond counting", "Something like 70 to 85 million people died, and most were civilians. The Soviet Union and China suffered the most deaths. Germany surrendered in May 1945, and Japan in August.", ["bars", [["Soviet Union", 27, "about 27 million"], ["China", 17, "15 to 20 million"], ["Poland", 6, "about 6 million"]]]] ],
+    qs: [
+    ["fill", "The war in Europe began when Germany invaded ___.", ["Poland", "France", "Norway"], "Britain and France declared war two days later."],
+    ["order", "Put these events in order.", ["Fall of France", "Attack on Pearl Harbor", "Germans surrender at Stalingrad", "D-Day landings"], "1940, 1941, 1943 and 1944."],
+    ["true", "Most of those killed were soldiers.", false, "Civilians made up the majority, through bombing, massacre, hunger and disease."],
+    ["pick", "Which country lost the most people?", ["The Soviet Union", "The United States", "Britain"], "Estimates are around 27 million, soldiers and civilians together."],
+    ["match", "Match each battle to its place.", [["Stalingrad", "Soviet Union"], ["El Alamein", "Egypt"], ["Midway", "Pacific Ocean"]]] ] },
+  { t: "Which side were they on?", d: "Countries that switched, stayed out or had no choice", cards: [
+    ["Italy and Japan changed sides", "Both fought with the Allies in the First World War. By 1940 both had joined Germany in the Axis. Italy then switched again in 1943, after Mussolini fell.", ["vs", ["First World War", "Italy and Japan with the Allies"], ["Second World War", "Italy and Japan with Germany"]]],
+    ["Staying out", "Switzerland, Sweden and Spain stayed neutral in both wars. Neutrality didn't always work: Belgium was invaded twice, and the Netherlands, Norway and Denmark were overrun in 1940.", ["flow", ["Neutral", "Useful location", "Invaded"]]],
+    ["Empires brought the world in", "Millions of people under colonial rule served in wars they hadn't chosen. India sent more than a million overseas in the first war, and its army grew to about 2.5 million in the second.", ["bars", [["Indians overseas, first war", 1.1, "over 1 million"], ["Indian Army, second war", 2.5, "about 2.5 million"]]]] ],
+    qs: [
+    ["true", "Japan fought against Germany in the First World War.", true, "It was an Allied power and seized German colonies in Asia and the Pacific."],
+    ["match", "Match each country to its record.", [["Italy", "Allied, then Axis"], ["Germany", "Lost both wars"], ["Switzerland", "Neutral in both"]]],
+    ["pick", "Which neutral country was invaded in both wars?", ["Belgium", "Sweden", "Spain"], "It lay on Germany's route to France."],
+    ["pick", "How did India come to be in both wars?", ["Britain ruled it and brought it in", "It had a treaty with France", "It was attacked by Germany"], "In 1939 the viceroy declared war without consulting Indian leaders."],
+    ["fill", "In the second war, Turkey stayed ___ until 1945.", ["neutral", "occupied", "Axis"], "Its predecessor, the Ottoman Empire, had been on the losing side in the first."] ] },
+  { t: "The Holocaust", d: "The murder of six million Jews", g: 1, cards: [
+    ["What happened", "Nazi Germany and its collaborators murdered six million Jews, about two thirds of the Jews of Europe. It was planned, organised and carried out by a modern state, with many people taking part.", ["big", "6 million", "Jewish people murdered"]],
+    ["It came in steps", "It began with hateful words and unfair laws. Then came violence, forced ghettos, mass shootings and finally camps built for killing. At Auschwitz alone, about 1.1 million people were murdered.", ["flow", ["Exclusion", "Violence", "Ghettos", "Mass murder"]]],
+    ["Other victims, and memory", "The Nazis also murdered Roma, disabled people, Polish civilians, Soviet prisoners, gay men, political opponents and others. Survivors' testimony, documents and the sites themselves record what was done.", ["big", "27 January", "the day Auschwitz was liberated in 1945, now a day of remembrance"]] ],
+    qs: [
+    ["fill", "The Nazis murdered about ___ million Jews.", ["six", "one", "three"], "This was about two thirds of all the Jews in Europe."],
+    ["order", "Put these steps in the order they happened.", ["Anti-Jewish laws", "Violence of November 1938", "Forced ghettos", "Death camps"], "Each step made the next easier for others to accept or ignore."],
+    ["true", "The Holocaust was the work of only a few people.", false, "It needed officials, police, railways, companies and collaborators in many countries."],
+    ["pick", "Which group did the Nazis also target for murder?", ["The Roma", "The Swiss", "The Austrian nobility"], "Hundreds of thousands of Roma and Sinti were killed."],
+    ["pick", "How do we know what happened?", ["From documents, testimony and physical evidence", "Only from Allied newspapers", "Only from films made later"], "Much of the evidence comes from the Nazis' own records."] ] },
+  { t: "Pearl Harbor", d: "The attack that brought America in", g: 1, cards: [
+    ["Why Japan struck", "Japan was fighting in China and wanted South-East Asia's oil and rubber. In 1941 the US cut off its oil. Japan's leaders gambled on crippling the US Pacific Fleet in one blow.", ["flow", ["War in China", "US oil embargo", "Plan to seize resources", "Surprise attack"]]],
+    ["Sunday morning", "On 7 December 1941, hundreds of Japanese aircraft attacked the naval base in Hawaii. They killed 2,403 Americans and sank or damaged many ships. The US aircraft carriers were away at sea.", ["big", "2,403", "Americans killed"]],
+    ["What it changed", "The US declared war on Japan the next day. Germany and Italy then declared war on the US. At home, about 120,000 Japanese Americans were forced into camps, for which the US later apologised.", ["flow", ["7 Dec: attack", "8 Dec: US declares war", "11 Dec: Germany declares war"]]] ],
+    qs: [
+    ["pick", "Why did Japan's leaders feel pressed for time?", ["The US had cut off its oil", "Its army was marching on Moscow", "Hawaii had attacked Japan"], "Without oil, its navy would soon have been unable to operate."],
+    ["fill", "Pearl Harbor is in ___.", ["Hawaii", "California", "the Philippines"], "Hawaii was then a US territory and not yet a state."],
+    ["pick", "Which important ships escaped the attack?", ["The aircraft carriers", "The battleships", "All of the destroyers"], "Six months later, carriers decided the Battle of Midway."],
+    ["true", "Germany declared war on the US after the attack.", true, "It did so on 11 December, which tied the two wars together."],
+    ["pick", "What happened to many Japanese Americans?", ["They were forced into camps", "They were given medals and homes", "They were sent to Germany"], "Most were US citizens. The government formally apologised in 1988."] ] },
+  { t: "Hiroshima and Nagasaki", d: "The only nuclear attacks in war", g: 1, cards: [
+    ["Two cities", "On 6 August 1945 the US dropped an atomic bomb on Hiroshima. Three days later it bombed Nagasaki. By the end of 1945, about 140,000 people had died in Hiroshima and 70,000 in Nagasaki.", ["bars", [["Hiroshima", 140, "about 140,000"], ["Nagasaki", 70, "about 70,000"]]]],
+    ["The debate", "Some argue that the bombs ended the war sooner and avoided an invasion. Others say Japan was close to surrender, that the Soviet attack mattered as much, or that killing civilians this way can't be justified.", ["vs", ["In defence", "Shortened the war, avoided invasion"], ["Against", "Mass killing of civilians, other options"]]],
+    ["The survivors", "Survivors are known as hibakusha. Many suffered burns, radiation sickness, cancers and discrimination. Their campaign against nuclear weapons won the Nobel Peace Prize in 2024.", ["big", "2024", "Nobel Peace Prize for the survivors' group"]] ],
+    qs: [
+    ["order", "Put these events in order.", ["Germany surrenders", "Hiroshima is bombed", "Nagasaki is bombed", "Japan announces surrender"], "8 May, 6 August, 9 August and 15 August 1945."],
+    ["fill", "Survivors of the bombings are called ___.", ["hibakusha", "samurai", "kamikaze"], "The word means people affected by the bomb."],
+    ["true", "Everyone who died was killed on the day itself.", false, "Many died in the following weeks and months from burns, injuries and radiation."],
+    ["pick", "What else happened in the same week as the bombings?", ["The Soviet Union attacked Japan's forces", "Italy joined the Axis", "The League of Nations was founded"], "It invaded Japanese-held Manchuria on 9 August."],
+    ["pick", "Do historians agree about whether the bombings were necessary?", ["No, it's still debated", "Yes, all say they were", "Yes, all say they weren't"], "They disagree about Japan's intentions, the alternatives and the ethics."] ] },
+  { t: "Peace after 1945", d: "Treaties, trials and the United Nations", cards: [
+    ["Not one treaty, but many", "Treaties with Italy, Romania, Hungary, Bulgaria and Finland were signed in Paris in 1947. Japan's came in 1951. Divided Germany got its final settlement only in 1990, just before it reunited.", ["flow", ["1947 Paris treaties", "1951 Japan", "1990 Germany"]]],
+    ["Leaders on trial", "At Nuremberg, leading Nazis were tried for aggressive war, war crimes and crimes against humanity. The trials helped to establish that following orders isn't an automatic excuse.", ["big", "1945 to 1946", "the main Nuremberg trial"]],
+    ["Building something sturdier", "The United Nations was founded in 1945. The Universal Declaration of Human Rights followed in 1948. US aid helped rebuild western Europe, and former enemies France and Germany began to tie their economies together.", ["vs", ["After 1918", "Payments and resentment"], ["After 1945", "Rebuilding and shared institutions"]]] ],
+    qs: [
+    ["fill", "The organisation founded in 1945 to keep the peace is the ___.", ["United Nations", "League of Nations", "European Union"], "It replaced the League, which had failed to stop the war."],
+    ["pick", "Where were leading Nazis put on trial?", ["Nuremberg", "Versailles", "Geneva"], "It had been the site of the party's giant rallies."],
+    ["true", "Germany signed its final peace settlement in 1945.", false, "It surrendered in 1945, but the final settlement came in 1990."],
+    ["order", "Put these in order.", ["United Nations founded", "Paris peace treaties", "Declaration of Human Rights", "Peace treaty with Japan"], "1945, 1947, 1948 and 1951."],
+    ["pick", "How did the approach after 1945 differ most from 1919?", ["More focus on rebuilding former enemies", "Heavier fines for every country", "No international organisation"], "Aid and economic ties gave former enemies a stake in peace."] ] } ] },
+
+{ id: "empires", name: "Empires", tag: "How they rise, rule and fall apart", c: "#8a1c2b", on: "#ffffff", lessons: [
+  { t: "What makes an empire?", d: "Conquest, control and consent", cards: [
+    ["Ruling many peoples", "An empire is a state that rules over different peoples and lands, usually from one centre and usually through force. The first is often said to be Akkad, in Mesopotamia, around 2300 BCE.", ["vs", ["Kingdom", "Mostly one people"], ["Empire", "Many peoples, one centre"]]],
+    ["Force isn't enough", "Holding land costs more than taking it. The Persians let conquered peoples keep their customs if they paid tribute. Others built roads, spread a language or gave local elites a share of power.", ["flow", ["Conquer", "Tax", "Win over elites", "Hold together"]]],
+    ["Why they fall", "There's rarely one cause. Costly borders, civil wars, unfair taxes, disease, climate and stronger rivals pile up. Subject peoples resist, and in time the centre can't cope.", ["flow", ["Overstretch", "Infighting", "Revolt", "Break-up"]]] ],
+    qs: [
+    ["pick", "What best sets an empire apart?", ["It rules over different peoples", "It has a very old king", "It lies on an island"], "Size matters, but diversity under one centre is the key."],
+    ["fill", "Often called the first empire, ___ arose in Mesopotamia.", ["Akkad", "Athens", "Aksum"], "Sargon of Akkad founded it more than 4,000 years ago."],
+    ["pick", "How did the Persians keep many peoples in line?", ["By tolerating local customs", "By making all of them speak Persian", "By moving everyone to the capital"], "Tribute and loyalty mattered more to them than sameness."],
+    ["true", "Most empires fell for one single reason.", false, "Several pressures usually build up together."],
+    ["match", "Match each empire to its home.", [["Inca", "South America"], ["Mali", "West Africa"], ["Mughal", "India"]]] ] },
+  { t: "The Roman Empire", d: "From a small town to a world power", cards: [
+    ["From republic to empire", "Rome was first ruled by kings, then was a republic for nearly 500 years. After civil wars and the murder of Julius Caesar, his heir Augustus became the first emperor in 27 BCE.", ["flow", ["Kings", "Republic", "Caesar", "Augustus"]]],
+    ["At its height", "Around 117 CE it stretched from Britain to Mesopotamia, with something like 60 million people. Roads, law, Latin and citizenship bound it together. Millions of enslaved people kept it running.", ["big", "117 CE", "the empire at its largest, under Trajan"]],
+    ["Two endings", "The empire was split in two. The last western emperor was deposed in 476. The eastern half, which we call Byzantine, lasted until the Ottomans took Constantinople in 1453.", ["bars", [["Western half, from Augustus", 503, "about 500 years"], ["Eastern half, from Augustus", 1480, "nearly 1,500 years"]]]] ],
+    qs: [
+    ["pick", "Who was the first Roman emperor?", ["Augustus", "Julius Caesar", "Nero"], "Caesar was dictator, but never emperor."],
+    ["order", "Put these in order.", ["Roman Republic", "Augustus takes power", "Empire at its largest", "Last western emperor falls"], "509 BCE, 27 BCE, 117 CE and 476 CE."],
+    ["true", "The whole Roman Empire ended in 476.", false, "The eastern half lasted almost another thousand years."],
+    ["fill", "The eastern empire's capital was ___.", ["Constantinople", "Carthage", "Alexandria"], "Today it's Istanbul."],
+    ["match", "Match each legacy to an example.", [["Language", "French and Spanish"], ["Engineering", "Aqueducts"], ["Calendar", "The month of July"]]] ] },
+  { t: "The Pantheon", d: "Roman gods, and the building made for them", cards: [
+    ["All the gods", "Pantheon comes from the Greek for \"all the gods\". It can mean a culture's whole family of gods, or the famous temple in Rome. The Romans matched many of their gods to Greek ones.", ["vs", ["Greek", "Zeus, Aphrodite, Ares"], ["Roman", "Jupiter, Venus, Mars"]]],
+    ["A dome without equal", "Emperor Hadrian's builders finished the temple around 126 CE. Its dome is 43 metres across, and is still the largest in the world made of unreinforced concrete.", ["big", "43 m", "across, and the same in height"]],
+    ["Light from above", "The only main source of light is a round opening at the top, called the oculus. Rain comes in and drains away through the floor. It became a church in 609, which helped it to survive.", ["flow", ["Roman temple", "Christian church", "Still in use today"]]] ],
+    qs: [
+    ["fill", "The word Pantheon means \"all the ___\".", ["gods", "kings", "columns"], "Pan is Greek for all, and theos is Greek for god."],
+    ["match", "Match each Greek god to the Roman one.", [["Zeus", "Jupiter"], ["Ares", "Mars"], ["Poseidon", "Neptune"]]],
+    ["pick", "What is the oculus?", ["The opening at the top of the dome", "The statue by the door", "The marble floor"], "It's the Latin for eye."],
+    ["pick", "What is the dome made of?", ["Concrete, with no steel inside", "Carved marble blocks", "Iron covered in plaster"], "The builders used lighter stone in the mix towards the top."],
+    ["true", "Becoming a church helped the Pantheon to survive.", true, "Many other temples were stripped for their stone."] ] },
+  { t: "Mongols, Ottomans, British", d: "Three giants, three ways to rule", cards: [
+    ["The Mongols", "In 1206 Genghis Khan united the peoples of the Mongolian steppe. His family built the largest connected land empire ever. Conquest was brutal, yet afterwards trade across Asia grew safer.", ["big", "1206", "Genghis Khan is proclaimed ruler"]],
+    ["The Ottomans", "Starting as a small state around 1300, they took Constantinople in 1453 and ruled parts of Europe, Asia and Africa for centuries. Religious communities ran many of their own affairs.", ["bars", [["Mongol Empire, united", 54, "about 54 years"], ["Ottoman Empire", 620, "about 620 years"]]]],
+    ["The British", "At its peak around 1920, Britain's empire covered about a quarter of the world's land. It spread railways and the English language, but also took land, wealth and freedom. Most colonies won independence after 1945.", ["flow", ["Trade", "Conquest", "Peak around 1920", "Independence"]]] ],
+    qs: [
+    ["pick", "Which was the largest connected land empire?", ["The Mongol Empire", "The Roman Empire", "The Ottoman Empire"], "The British Empire was larger overall, but scattered across the seas."],
+    ["fill", "The Ottomans captured Constantinople in ___.", ["1453", "1066", "1789"], "This ended the eastern Roman Empire."],
+    ["true", "At its peak, the British Empire covered about a quarter of the world's land.", true, "That made it the largest empire in history."],
+    ["order", "Put these in order.", ["Genghis Khan unites the Mongols", "Ottomans take Constantinople", "British Empire at its peak", "India becomes independent"], "1206, 1453, around 1920 and 1947."],
+    ["pick", "What happened to most British colonies after 1945?", ["They became independent", "They joined France", "They became part of London"], "Some gained it by negotiation, others after violent struggle."] ] } ] },
+
+{ id: "france", name: "Paris and France", tag: "Kings, revolutions and the city at the centre", c: "#2a4fa8", on: "#ffffff", lessons: [
+  { t: "The story of Paris", d: "From river island to City of Light", cards: [
+    ["It began by the Seine", "A Celtic people called the Parisii lived here and gave the city its name. The Romans built Lutetia on the same spot. Its medieval heart was the Île de la Cité, an island in the river.", ["flow", ["Parisii", "Roman Lutetia", "Medieval Paris"]]],
+    ["Notre-Dame", "Work on the cathedral began in 1163 and took nearly two centuries. In April 2019 a fire destroyed its spire and roof. After five years of repairs, it reopened in December 2024.", ["big", "1163", "the year building began"]],
+    ["The city you see today", "In the 1850s and 1860s Baron Haussmann cut wide boulevards through the old streets, pushing many poorer people out. The Eiffel Tower came in 1889 and was meant to stand for only 20 years.", ["vs", ["Before Haussmann", "Narrow, crowded, unhealthy"], ["After", "Boulevards, parks and sewers"]]] ],
+    qs: [
+    ["fill", "Paris takes its name from a people called the ___.", ["Parisii", "Franks", "Normans"], "They were a Celtic tribe. The Romans called the town Lutetia."],
+    ["pick", "Why was the Eiffel Tower built?", ["For the 1889 World's Fair", "To mark victory over Germany", "As a home for Napoleon"], "The fair marked 100 years since the Revolution."],
+    ["pick", "Who gave Paris its wide boulevards?", ["Baron Haussmann", "Gustave Eiffel", "Victor Hugo"], "He worked for Napoleon III."],
+    ["true", "Many artists hated the Eiffel Tower at first.", true, "A group of them published a protest against it in 1887."],
+    ["order", "Put these in order.", ["Roman Lutetia", "Notre-Dame begun", "Haussmann's boulevards", "Eiffel Tower"], "The tower was saved partly because it made a useful radio mast."] ] },
+  { t: "The kings of France", d: "From Clovis to the Sun King", cards: [
+    ["Gaul becomes France", "The Romans conquered Gaul in the 50s BCE. Later the Franks took over, and gave France its name. Their king Clovis became a Christian around 500, tying the crown to the Church.", ["flow", ["Gauls", "Romans", "Franks", "France"]]],
+    ["Joan of Arc", "In the Hundred Years' War, England held much of France. A teenage peasant, Joan, helped to lift the siege of Orléans in 1429. The English burned her in 1431, but France went on to win.", ["big", "19", "about the age at which Joan was killed"]],
+    ["The Sun King", "Louis XIV reigned for 72 years. He drew nobles to his vast palace at Versailles, where he could watch them. Glory and wars left the crown with heavy debts.", ["bars", [["Louis XIV", 72, "72 years"], ["Napoleon as emperor", 10, "about 10 years"]]]] ],
+    qs: [
+    ["fill", "France is named after the ___.", ["Franks", "Romans", "Gauls"], "They were a Germanic people who took over as Roman rule faded."],
+    ["pick", "What did Joan of Arc help to do?", ["Lift the siege of Orléans", "Storm the Bastille", "Build Versailles"], "It turned the war's momentum towards France."],
+    ["pick", "Why did Louis XIV want nobles at Versailles?", ["To keep them under his eye", "To teach them farming", "To protect them from plague"], "Nobles competing for royal favour were less likely to rebel."],
+    ["true", "Louis XIV was known as the Sun King.", true, "He chose the Sun as his emblem."],
+    ["order", "Put these in order.", ["Caesar conquers Gaul", "Clovis becomes Christian", "Joan of Arc at Orléans", "Louis XIV at Versailles"], "The 50s BCE, about 500, 1429 and the late 1600s."] ] },
+  { t: "The French Revolution", d: "Liberty, equality and the guillotine", cards: [
+    ["Why it broke out", "By 1789 the state was nearly bankrupt, bread was expensive, and nobles and clergy were spared most taxes. When the king called an assembly, commoners declared that they were the nation.", ["flow", ["Debt", "Bread shortages", "Unfair taxes", "Revolt"]]],
+    ["The Bastille", "On 14 July 1789 a Paris crowd stormed the Bastille, a royal fortress and prison. It held only seven prisoners, but its fall was a powerful symbol. In August came the Declaration of the Rights of Man.", ["big", "14 July 1789", "the fall of the Bastille, now a national holiday"]],
+    ["The Terror", "Louis XVI was guillotined in January 1793. Fearing enemies everywhere, Robespierre's government executed about 17,000 people. In July 1794 he was guillotined himself.", ["flow", ["King executed", "The Terror", "Robespierre falls"]]] ],
+    qs: [
+    ["pick", "Who paid most of the taxes before 1789?", ["The commoners", "The nobles", "The clergy"], "The privileged orders were spared most direct taxes."],
+    ["fill", "The Bastille was stormed on 14 ___ 1789.", ["July", "May", "December"], "France celebrates it every year."],
+    ["true", "The Bastille was packed with hundreds of prisoners.", false, "There were only seven. It mattered as a symbol, and for its gunpowder."],
+    ["order", "Put these in order.", ["Fall of the Bastille", "Execution of Louis XVI", "Robespierre's fall", "Napoleon seizes power"], "1789, 1793, 1794 and 1799."],
+    ["pick", "What was the Terror?", ["A period of mass executions", "A plague that struck Paris", "A war with Russia"], "Many victims were ordinary people, not nobles."] ] },
+  { t: "Napoleon to today", d: "Two empires and five republics", cards: [
+    ["Napoleon", "A brilliant general, he seized power in 1799 and crowned himself emperor in 1804. He conquered much of Europe, lost an army in Russia in 1812, and was finally beaten at Waterloo in 1815.", ["flow", ["Coup 1799", "Emperor 1804", "Russia 1812", "Waterloo 1815"]]],
+    ["What he left behind", "His Civil Code made law clearer and equal for men, and influenced many countries. It also limited women's rights, and in 1802 he brought back slavery in French colonies.", ["vs", ["Lasting reforms", "Clear laws, schools, administration"], ["Dark side", "Wars, slavery restored, fewer rights for women"]]],
+    ["The fifth try", "France has since swung between kings, emperors and republics. It was occupied by Germany from 1940 to 1944. Today's Fifth Republic was set up by Charles de Gaulle in 1958, during the Algerian War.", ["big", "5th", "republic, in place since 1958"]] ],
+    qs: [
+    ["fill", "Napoleon's final defeat was at ___.", ["Waterloo", "Austerlitz", "Verdun"], "Austerlitz, in 1805, was one of his greatest victories."],
+    ["pick", "Which achievement of Napoleon's still shapes law today?", ["The Civil Code", "The Magna Carta", "The Treaty of Rome"], "It influenced law across Europe, Latin America and beyond."],
+    ["true", "France today is in its Fifth Republic.", true, "It gave the president much stronger powers."],
+    ["pick", "Who founded the Fifth Republic?", ["Charles de Gaulle", "Louis XVI", "Napoleon III"], "He had led the Free French in the Second World War."],
+    ["order", "Put these in order.", ["Napoleon is emperor", "Eiffel Tower opens", "German occupation", "Fifth Republic begins"], "1804, 1889, 1940 and 1958."] ] } ] },
+
+{ id: "myths", name: "Mythology", tag: "Gods, heroes and monsters from Greece and beyond", c: "#f0b429", on: "#1a1440", lessons: [
+  { t: "The Greek gods", d: "The quarrelsome family on Olympus", cards: [
+    ["How they took power", "The Titan Cronus swallowed his children, fearing they would overthrow him. Zeus was hidden away, grew up, and freed his brothers and sisters. After a great war they ruled from Mount Olympus.", ["flow", ["Titans rule", "Zeus is hidden", "War", "Olympians rule"]]],
+    ["Three brothers share the world", "Zeus took the sky, Poseidon the sea and Hades the underworld. Hades wasn't evil, just stern. He was the keeper of the dead.", ["flow", ["Zeus: sky", "Poseidon: sea", "Hades: underworld"]]],
+    ["Gods with human faults", "Greek gods were powerful and immortal, but also jealous, vain and in love. Myths explained nature and warned people against hubris, the pride of thinking yourself equal to the gods.", ["vs", ["Athena", "Wisdom and strategy"], ["Aphrodite", "Love and beauty"]]] ],
+    qs: [
+    ["pick", "Who freed the children that Cronus had swallowed?", ["Zeus", "Hercules", "Apollo"], "He went on to lead them against the Titans."],
+    ["match", "Match each god to a realm.", [["Zeus", "Sky"], ["Poseidon", "Sea"], ["Hades", "Underworld"]]],
+    ["fill", "Dangerous pride before the gods is called ___.", ["hubris", "nectar", "chaos"], "In the myths it's nearly always punished."],
+    ["pick", "Who is the goddess of wisdom?", ["Athena", "Aphrodite", "Persephone"], "Athens is named after her."],
+    ["true", "Hades was the Greek version of the devil.", false, "He ruled the dead, but wasn't a force of evil."] ] },
+  { t: "Heroes and monsters", d: "Hercules, Medusa, Icarus and the Minotaur", cards: [
+    ["Twelve labours", "Driven mad by Hera, Heracles killed his own family. To atone he took on twelve near-impossible tasks, such as killing the Nemean lion and fetching Cerberus, the three-headed dog. The Romans called him Hercules.", ["big", "12", "labours of Heracles"]],
+    ["Clever ways to win", "Perseus beat Medusa, whose gaze turned people to stone, by looking only at her reflection. Theseus killed the Minotaur, then followed Ariadne's thread out of the labyrinth.", ["vs", ["Perseus", "A polished shield as a mirror"], ["Theseus", "A thread to find the way out"]]],
+    ["Warnings with wings", "Daedalus made wings of feathers and wax. His son Icarus flew too near the Sun, the wax melted and he fell. We still say \"flying too close to the Sun\" about reckless ambition.", ["flow", ["Wings", "Pride", "Too close", "The fall"]]] ],
+    qs: [
+    ["pick", "How did Perseus avoid turning to stone?", ["He looked at Medusa's reflection", "He covered himself in clay", "He sang her to sleep"], "He used his polished shield as a mirror."],
+    ["fill", "The Minotaur lived in a ___.", ["labyrinth", "volcano", "temple"], "It was built on Crete by Daedalus."],
+    ["match", "Match each hero to a feat.", [["Heracles", "Twelve labours"], ["Theseus", "Killed the Minotaur"], ["Perseus", "Beheaded Medusa"]]],
+    ["pick", "What does the Icarus story warn about?", ["Overconfidence", "Laziness", "Talking to strangers"], "His father had told him to keep to a middle course."],
+    ["true", "Hercules is the Roman name for Heracles.", true, "Heracles was his Greek name."] ] },
+  { t: "The Trojan War", d: "A stolen queen and a wooden horse", cards: [
+    ["It began with an apple", "Three goddesses quarrelled over a golden apple marked \"for the fairest\". Paris of Troy gave it to Aphrodite, who had promised him Helen, the wife of a Greek king. The Greeks sailed to get her back.", ["flow", ["Golden apple", "Paris chooses", "Helen leaves", "War"]]],
+    ["Ten years and a trick", "The Greeks pretended to give up, leaving a giant wooden horse. The Trojans pulled it inside their walls. At night, soldiers hidden inside climbed out and opened the gates.", ["big", "10 years", "of siege, in the story"]],
+    ["Was it real?", "Homer's Iliad covers only a few weeks of the war, and the Odyssey tells of Odysseus' ten-year trip home. Troy itself was a real city in what is now Turkey. Whether the war happened is uncertain.", ["vs", ["Iliad", "Achilles' rage at Troy"], ["Odyssey", "Odysseus' long way home"]]] ],
+    qs: [
+    ["pick", "Whom did Paris choose as the fairest?", ["Aphrodite", "Athena", "Hera"], "She had promised him the most beautiful woman in the world."],
+    ["fill", "The Greeks hid inside a wooden ___.", ["horse", "ship", "bull"], "Today a harmful program in disguise is called a Trojan."],
+    ["order", "Put the story in order.", ["Paris takes Helen", "Siege of Troy", "The wooden horse", "Odysseus sails home"], "The trip home took Odysseus another ten years."],
+    ["pick", "What was Achilles' weak spot?", ["His heel", "His eyes", "His left hand"], "That's where we get \"Achilles heel\"."],
+    ["true", "Troy was a completely imaginary city.", false, "Its ruins are at Hisarlik in Turkey."] ] },
+  { t: "Myths of the world", d: "Norse, Egyptian and other great stories", cards: [
+    ["Norse myth", "Odin gave an eye for wisdom, and Thor protected people with his hammer. Unusually, the gods know how it ends: at Ragnarök many of them will die, and a new world will rise from the sea.", ["flow", ["Creation", "Age of gods", "Ragnarök", "New world"]]],
+    ["Egyptian myth", "Osiris was killed by his brother Set, revived by his wife Isis, and became ruler of the dead. Hearts were weighed against a feather of truth to see who deserved an afterlife.", ["vs", ["Light heart", "On to the afterlife"], ["Heavy heart", "Eaten by a monster"]]],
+    ["The same themes everywhere", "Flood stories appear in Mesopotamia, India, Greece and the Americas. Tricksters range from Anansi the spider in West Africa to Loki in the north. People everywhere ask where we came from and why we die.", ["flow", ["Creation", "Flood", "Trickster", "Afterlife"]]] ],
+    qs: [
+    ["match", "Match each figure to a tradition.", [["Thor", "Norse"], ["Osiris", "Egyptian"], ["Anansi", "West African"]]],
+    ["pick", "What did Odin give up for wisdom?", ["An eye", "His hammer", "His horse"], "He gave it for a drink from Mimir's well."],
+    ["fill", "In Egypt, the heart was weighed against a ___.", ["feather", "stone", "coin"], "It stood for Maat, meaning truth and order."],
+    ["true", "Flood myths are found in many separate cultures.", true, "One of the oldest is in the Epic of Gilgamesh, from Mesopotamia."],
+    ["pick", "What is Ragnarök?", ["The end of the Norse gods' world", "Thor's hammer", "A hall for warriors"], "The hall is Valhalla, and the hammer is Mjölnir."] ] } ] },
+
+{ id: "religion", name: "Religion", tag: "What billions of people believe, and how they live it", c: "#5b3a8c", on: "#ffffff", lessons: [
+  { t: "What is religion?", d: "Belief, belonging and practice", cards: [
+    ["More than belief", "Religions usually bring together ideas about the sacred, rituals, moral rules and a community. Some have one god, some have many, and some focus on a path more than on a god.", ["flow", ["Beliefs", "Rituals", "Ethics", "Community"]]],
+    ["The largest groups", "In rough numbers, Christians make up a little under a third of the world and Muslims about a quarter. Around a quarter have no religious affiliation. Hindus are about 15%, and Buddhists about 4%.", ["bars", [["Christian", 29, "about 29%"], ["Muslim", 26, "about 26%"], ["Unaffiliated", 24, "about 24%"], ["Hindu", 15, "about 15%"], ["Buddhist", 4, "about 4%"]]]],
+    ["Some useful words", "A theist believes in a god, and an atheist doesn't. An agnostic holds that we don't or can't know. A secular state doesn't favour any religion, though its people may be very religious.", ["vs", ["Atheist", "Doesn't believe in a god"], ["Agnostic", "Says we don't know"]]] ],
+    qs: [
+    ["true", "Every religion is centred on a single god.", false, "Some have many gods, and others focus more on practice than on gods."],
+    ["order", "Put these in order of size, largest first.", ["Christianity", "Islam", "Hinduism", "Buddhism"], "The first two are together more than half of the world."],
+    ["pick", "Someone says, \"We can't know if there's a god.\" What are they?", ["Agnostic", "Atheist", "Polytheist"], "It's a claim about knowledge, not only belief."],
+    ["fill", "A state that doesn't favour any religion is ___.", ["secular", "sacred", "monastic"], "France and India both call themselves secular, but apply it differently."],
+    ["match", "Match each word to its meaning.", [["Monotheism", "One god"], ["Polytheism", "Many gods"], ["Atheism", "No belief in gods"]]] ] },
+  { t: "Judaism, Christianity, Islam", d: "Three faiths that trace back to Abraham", cards: [
+    ["Judaism", "The oldest of the three centres on a covenant, or agreement, between God and the Jewish people. Its core text is the Torah. Shabbat, a weekly day of rest, runs from Friday evening to Saturday evening.", ["flow", ["Judaism", "Christianity", "Islam"]]],
+    ["Christianity", "It began in the 1st century with the followers of Jesus, a Jewish teacher whom Christians believe to be the Son of God, risen from the dead. Main branches are Catholic, Orthodox and Protestant.", ["vs", ["Text", "The Bible: Old and New Testaments"], ["Weekly gathering", "Usually Sunday"]]],
+    ["Islam", "Muslims believe that God, Allah in Arabic, revealed the Quran to the Prophet Muhammad in 7th-century Arabia. Practice rests on five pillars. The two main branches are Sunni and Shia.", ["flow", ["Faith", "Prayer", "Charity", "Fasting", "Pilgrimage"]]] ],
+    qs: [
+    ["order", "Put these faiths in order of origin.", ["Judaism", "Christianity", "Islam"], "Christianity began in the 1st century CE, and Islam in the 7th."],
+    ["match", "Match each faith to its central text.", [["Judaism", "Torah"], ["Christianity", "Bible"], ["Islam", "Quran"]]],
+    ["fill", "In the month of ___, many Muslims fast from dawn to sunset.", ["Ramadan", "Advent", "Passover"], "Fasting is one of the five pillars."],
+    ["true", "Islam and Christianity both honour Abraham.", true, "That's why all three are called Abrahamic religions. Jesus is also a prophet in Islam."],
+    ["pick", "Which of these are the main branches of Islam?", ["Sunni and Shia", "Catholic and Orthodox", "Reform and Conservative"], "The split goes back to who should lead after Muhammad."] ] },
+  { t: "Faiths born in India", d: "Hinduism, Buddhism and Sikhism", cards: [
+    ["Hinduism", "One of the oldest living religions, with no single founder. Many Hindus see different gods as forms of one reality, Brahman. Actions, or karma, shape a cycle of rebirth from which one can be freed.", ["flow", ["Action", "Karma", "Rebirth", "Release"]]],
+    ["Buddhism", "Siddhartha Gautama, the Buddha, taught in India about 2,500 years ago. He said that life involves suffering, that craving causes it, and that an eightfold path can end it.", ["flow", ["Suffering", "Its cause: craving", "It can end", "The path"]]],
+    ["Sikhism", "Founded by Guru Nanak in Punjab around 1500, it teaches one God, equality and service. Every gurdwara, or Sikh place of worship, has a kitchen offering free meals to anyone.", ["big", "Langar", "the free kitchen open to all"]] ],
+    qs: [
+    ["true", "Hinduism was founded by one person.", false, "It grew from many traditions over thousands of years."],
+    ["pick", "In Buddhism, what is the main cause of suffering?", ["Craving", "Poverty", "Bad luck"], "This is the second of the Four Noble Truths."],
+    ["fill", "The free community meal of the Sikhs is called ___.", ["langar", "nirvana", "yoga"], "Everyone sits together as equals."],
+    ["match", "Match each founder to a faith.", [["Siddhartha Gautama", "Buddhism"], ["Guru Nanak", "Sikhism"], ["Muhammad", "Islam"]]],
+    ["pick", "What is karma?", ["The idea that actions have consequences for you", "A form of prayer five times a day", "A sacred river"], "In Hindu, Buddhist and Sikh thought, it's tied to rebirth."] ] } ] },
+
+{ id: "people", name: "People and love", tag: "Why we're clever, foolish, difficult and drawn to each other", c: "#ff9ec7", on: "#1a1440", lessons: [
+  { t: "Education and intelligence", d: "If you weren't schooled, are you less intelligent?", cards: [
+    ["They aren't the same thing", "Education is what you've been taught. Intelligence is closer to how well you learn, reason and solve new problems. Someone who never went to school can be brilliant, and simply not have been taught.", ["vs", ["Education", "What you've had the chance to learn"], ["Intelligence", "How you reason and learn"]]],
+    ["But they affect each other", "Schooling does raise scores on intelligence tests. One large review found a gain of roughly 1 to 5 points for each extra year. So a low score may show missed chances, not a lack of ability.", ["bars", [["Low estimate, per year", 1, "1 point"], ["High estimate, per year", 5, "5 points"]]]],
+    ["Tests see only part of you", "IQ tests predict some things, such as school results, fairly well. They don't measure wisdom, creativity, kindness or practical skill. Average scores rose for much of the 20th century, probably thanks to better living conditions.", ["vs", ["IQ tests capture", "Some kinds of reasoning"], ["They miss", "Wisdom, creativity, character"]]] ],
+    qs: [
+    ["pick", "If someone wasn't educated, does that mean they lack intelligence?", ["No, they may have lacked opportunity", "Yes, the two are identical", "Yes, unless they read a lot"], "Being untaught isn't the same as being unable."],
+    ["pick", "What does research say an extra year of school does to test scores?", ["Raises them a little", "Lowers them a little", "Has no effect at all"], "Estimates run from about 1 to 5 points a year."],
+    ["true", "An IQ test measures everything that matters about a mind.", false, "It captures certain reasoning skills and leaves out a great deal."],
+    ["fill", "The 20th-century rise in test scores is called the ___ effect.", ["Flynn", "placebo", "halo"], "It's named after the researcher James Flynn."],
+    ["match", "Match each word to its meaning.", [["Knowledge", "What you know"], ["Reasoning", "How you work things out"], ["Wisdom", "Judging well in life"]]] ] },
+  { t: "Why we do stupid things", d: "Smart people, foolish choices", cards: [
+    ["Everyone does it", "Foolish choices often come from tiredness, stress, strong feelings or a crowd, and not from a lack of brains. Calling a person stupid explains little. Asking what led to the choice explains more.", ["flow", ["Tired or stressed", "Fast thinking", "Poor choice"]]],
+    ["Not knowing what you don't know", "In studies, people who did badly on a test often overestimated how well they'd done. This is the Dunning-Kruger effect. How big it is, and why it happens, is still debated.", ["bars", [["How they really did", 12, "12th percentile"], ["How they thought they did", 62, "62nd percentile"]]]],
+    ["Cleverness can backfire", "Bright people can be better at defending a bad idea, because they find better arguments for it. Useful habits are to pause, ask what would prove you wrong, and get an honest second opinion.", ["vs", ["Smart", "Can argue for anything"], ["Wise", "Checks whether it's true"]]] ],
+    qs: [
+    ["pick", "Which best explains many foolish choices?", ["Stress, haste and social pressure", "Being born that way", "Reading too many books"], "The situation shapes behaviour more than we tend to think."],
+    ["fill", "Overrating your own skill when you know little is the Dunning-___ effect.", ["Kruger", "Krebs", "Kepler"], "The figures on the card come from their original 1999 study."],
+    ["true", "Highly intelligent people are immune to bad ideas.", false, "They can be very good at justifying them."],
+    ["pick", "Which question protects you best from fooling yourself?", ["What would prove me wrong?", "Who agrees with me?", "How sure do I feel?"], "It pushes you to look for evidence against your view."],
+    ["true", "Being tired can make your decisions worse.", true, "It's a good reason to sleep on big choices."] ] },
+  { t: "Toxic behaviour", d: "Why some people hurt others, and what to do", cards: [
+    ["Behaviour, not a diagnosis", "\"Toxic\" isn't a medical term. It usually means a pattern of behaviour that harms others: putting them down, controlling them, or never taking responsibility. One bad day isn't a pattern.", ["vs", ["A bad moment", "Happens, then they repair it"], ["A pattern", "Repeats, and it's always your fault"]]],
+    ["Where it can come from", "Insecurity, past hurt, learned habits or simply getting away with it can all play a part. That may explain the behaviour, but it doesn't excuse it, and fixing it isn't your job.", ["flow", ["Insecurity", "Need for control", "Hurtful behaviour"]]],
+    ["What helps", "Name the behaviour, set a clear limit and stick to it. Talk to people you trust. If someone controls who you see, threatens you or frightens you, that's abuse. Ask for help and put your safety first.", ["flow", ["Name it", "Set a limit", "Follow through", "Get support"]]] ],
+    qs: [
+    ["true", "\"Toxic\" is an official medical diagnosis.", false, "It's an everyday word for harmful patterns of behaviour."],
+    ["pick", "Which one is a clear boundary?", ["\"If you shout, I'll end the call\"", "\"You always ruin everything\"", "\"I hope you change one day\""], "It says what you will do, and you can act on it."],
+    ["pick", "A partner checks your phone and stops you seeing friends. What is this?", ["Controlling behaviour", "A normal sign of love", "Harmless curiosity"], "Isolation and monitoring are serious warning signs."],
+    ["fill", "Making someone doubt their own memory or sanity is called ___.", ["gaslighting", "ghosting", "small talk"], "The word comes from the 1938 play Gas Light."],
+    ["true", "Understanding why someone hurts you means you have to put up with it.", false, "An explanation isn't an excuse."] ] },
+  { t: "What makes a nerd?", d: "Passion, stereotypes and fitting in", cards: [
+    ["From insult to compliment", "\"Nerd\" appeared in print in 1950, in a Dr. Seuss book, and was soon slang for a dull or awkward person. As computers changed the world, it became something that many people proudly call themselves.", ["flow", ["Insult", "Stereotype", "Badge of pride"]]],
+    ["Deep interest feels good", "When you get absorbed in something at the right level of challenge, you can enter flow. Time seems to vanish. People do things best and longest when they enjoy them for their own sake.", ["vs", ["Inner drive", "Because it fascinates me"], ["Outer reward", "Because I'll get a prize"]]],
+    ["Why the teasing?", "Groups, teenagers above all, mark who belongs by mocking whoever is different. It says more about the group's worries than about the person. Shared passions are also one of the best ways to make friends.", ["flow", ["Shared interest", "Regular meetings", "Friendship"]]] ],
+    qs: [
+    ["fill", "Being fully absorbed in a task is called ___.", ["flow", "focus lock", "trance"], "The psychologist Mihaly Csikszentmihalyi gave it that name."],
+    ["pick", "When is flow most likely?", ["When the challenge matches your skill", "When the task is far too easy", "When you're being timed and judged"], "Too easy is boring, and too hard is stressful."],
+    ["true", "All people who love maths or games are socially awkward.", false, "That's a stereotype. Interests don't determine social skills."],
+    ["pick", "Why do groups often mock people who are different?", ["To mark who belongs", "To help them learn", "Because it's the law"], "Drawing a line around outsiders makes insiders feel secure."],
+    ["true", "Sharing an interest is a good way to make friends.", true, "It gives you a reason to keep meeting, which matters a lot."] ] },
+  { t: "Love and relationships", d: "Attraction, attachment and staying together", cards: [
+    ["Why we're drawn to someone", "We tend to like people we see often, who are similar to us, and who like us back. Opposites attract makes a good story, but similarity in values and interests has far more evidence behind it.", ["flow", ["Seeing each other", "Similarity", "Being liked back", "Attraction"]]],
+    ["Passion and companionship", "Early romance is intense, and lights up the brain's reward system. Over time it often settles into a deeper, calmer attachment. A drop in butterflies doesn't by itself mean that love is over.", ["vs", ["Passionate love", "Intense, exciting, often early"], ["Companionate love", "Warm, secure, lasting"]]],
+    ["What keeps couples together", "All couples argue. What matters is how. Contempt, constant criticism and shutting down are bad signs. Kindness, repairing after a fight and responding to small bids for attention are good ones.", ["vs", ["Helps", "Listening, repairing, small kindnesses"], ["Harms", "Contempt, blame, silence"]]] ],
+    qs: [
+    ["pick", "Which has the most evidence as a source of attraction?", ["Similarity", "Being opposites", "Matching star signs"], "Shared values and interests matter more than differences."],
+    ["true", "Happy couples never argue.", false, "They do, but they argue with respect and make up afterwards."],
+    ["fill", "One of the worst signs in a relationship is ___.", ["contempt", "curiosity", "compromise"], "Treating a partner as beneath you does lasting damage."],
+    ["match", "Match each attachment style to how it feels.", [["Secure", "Comfortable being close"], ["Anxious", "Fear of being left"], ["Avoidant", "Closeness feels like too much"]]],
+    ["true", "Your attachment style can never change.", false, "Good relationships, and sometimes therapy, can make people more secure."] ] } ] },
+
+{ id: "sociology", name: "Culture and sociology", tag: "The invisible rules of living together", c: "#e8653a", on: "#1a1440", lessons: [
+  { t: "What is sociology?", d: "Seeing the pattern behind the person", cards: [
+    ["The bigger picture", "Sociology studies how groups, institutions and inequality shape our lives. If one person is out of work, look at that person. If millions are, look at the economy.", ["vs", ["Private trouble", "I lost my job"], ["Public issue", "Unemployment hits 15%"]]],
+    ["Three founders", "Émile Durkheim asked what holds society together. Karl Marx focused on conflict between classes. Max Weber looked at ideas, status and bureaucracy. Long before them, Ibn Khaldun studied why dynasties rise and fall.", ["flow", ["Durkheim: glue", "Marx: conflict", "Weber: ideas"]]],
+    ["Where you start matters", "Your family's income, the schools nearby and who you know affect your chances. That doesn't mean your future is fixed. It means that two people working equally hard may not get equally far.", ["vs", ["Agency", "The choices you make"], ["Structure", "The choices you're offered"]]] ],
+    qs: [
+    ["pick", "Which question would a sociologist ask?", ["Why is unemployment higher in some areas?", "Which nerve controls the hand?", "How heavy is the Moon?"], "Sociology looks for patterns across groups."],
+    ["match", "Match each thinker to a focus.", [["Marx", "Class conflict"], ["Durkheim", "Social bonds"], ["Weber", "Ideas and bureaucracy"]]],
+    ["fill", "The limits and options that society gives you are called ___.", ["structure", "scripture", "stature"], "Your own power to act is called agency."],
+    ["true", "Sociology says that your background fully determines your life.", false, "It shifts the odds. It doesn't seal the outcome."],
+    ["pick", "Who studied the rise and fall of dynasties in the 1300s?", ["Ibn Khaldun", "Karl Marx", "Confucius"], "He was a North African scholar, often seen as a forerunner of sociology."] ] },
+  { t: "What is culture?", d: "What everyone knows and nobody taught you", cards: [
+    ["The water you swim in", "Culture is the shared set of beliefs, habits, symbols and objects that a group passes on. You mostly notice your own when you meet a different one: how close to stand, when to eat, what counts as rude.", ["vs", ["Visible", "Food, clothes, music, festivals"], ["Hidden", "Values, manners, ideas of time"]]],
+    ["Learned, not inherited", "A baby raised in another country picks up that country's language and manners. Cultures also borrow constantly. Tomatoes, now central to Italian food, came from the Americas.", ["flow", ["Americas", "Spain", "Italy", "Pizza"]]],
+    ["Judging fairly", "Judging others only by your own standards is ethnocentrism. Cultural relativism tries first to understand a practice from the inside. Understanding something doesn't oblige you to approve of it.", ["vs", ["Ethnocentrism", "My way is the normal way"], ["Relativism", "Understand it in context first"]]] ],
+    qs: [
+    ["true", "Culture is passed on through your genes.", false, "It's learned from the people around you."],
+    ["pick", "Which one is a hidden part of culture?", ["Ideas about being on time", "National dress", "A festival parade"], "The hidden parts cause most misunderstandings."],
+    ["fill", "Judging others by your own culture's standards is called ___.", ["ethnocentrism", "egotism", "urbanism"], "The opposite approach is to understand things in context."],
+    ["pick", "Where did tomatoes first come from?", ["The Americas", "Italy", "China"], "They reached Europe only in the 1500s."],
+    ["match", "Match each term to an example.", [["Norm", "Queueing politely"], ["Symbol", "A national flag"], ["Value", "Respect for elders"]]] ] },
+  { t: "The pull of the group", d: "Why we conform, and when we don't", cards: [
+    ["Going along", "In the 1950s Solomon Asch asked people to compare the lengths of lines. When actors in the room all gave the same wrong answer, people went along about a third of the time, though the truth was obvious.", ["bars", [["Wrong when alone", 1, "under 1%"], ["Wrong with the group", 37, "about 37%"]]]],
+    ["One ally is enough", "When just one other person gave the right answer, conformity dropped sharply. A single dissenting voice makes it far easier for others to speak up.", ["vs", ["Alone", "Hard to disagree"], ["With one ally", "Much easier"]]],
+    ["Us and them", "People favour their own group even when groups are formed by something trivial, such as liking one painter over another. Working towards a shared goal is one of the best ways to reduce hostility.", ["flow", ["Two groups", "Rivalry", "Shared goal", "Cooperation"]]] ],
+    qs: [
+    ["pick", "What did Asch's line experiment show?", ["People often go along with a wrong majority", "People can't judge length", "Groups are always right"], "Alone, they almost never made the mistake."],
+    ["true", "One ally makes it easier to resist the group.", true, "In Asch's studies, conformity fell sharply."],
+    ["fill", "An unwritten rule for how to behave is a social ___.", ["norm", "law", "class"], "Break one, such as by facing the back of a lift, and you'll feel it."],
+    ["pick", "What helps rival groups get along?", ["Working towards a shared goal", "Competing for one prize", "Never meeting"], "Cooperation gives them a reason to see each other as one team."],
+    ["true", "People need a serious reason to favour their own group.", false, "Even a random split can be enough."] ] } ] }
 ];
 if (typeof module !== "undefined") module.exports = TOPICS;
