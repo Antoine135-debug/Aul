@@ -65,7 +65,7 @@ const tile = t => { const n = doneIn(t), all = t.lessons.length; return `<a clas
 const found = q => {
   q = q.trim().toLowerCase();
   if (!q) return `<div class="tiles">${TOPICS.map(tile).join("")}</div>`;
-  const hits = TOPICS.flatMap(t => t.lessons.map((l, i) => [t, l, i])).filter(([t, l]) => `${t.name} ${t.tag} ${l.t} ${l.d} ${l.cards.map(c => c[0] + " " + c[1]).join(" ")}`.toLowerCase().includes(q));
+  const hits = TOPICS.flatMap(t => t.lessons.map((l, i) => [t, l, i])).filter(([t, l]) => `${t.name} ${t.tag} ${l.t} ${l.d} ${l.cards.map(c => c[0] + " " + c[1]).join(" ")} ${l.more?.join(" ")} ${l.story?.join(" ")}`.toLowerCase().includes(q));
   const place = LANDS.some(l => plain(`${l.name} ${l.cap}`).includes(plain(q))) ? `<p class="none"><a href="#atlas">Look for “${esc(q)}” in the world atlas</a></p>` : "";
   return place + (hits.length ? `<ol class="path">${hits.map(([t, l, i]) => row(t, l, i, t.name)).join("")}</ol>` : `<p class="none">No lessons mention “${esc(q)}” yet. Try a broader word, such as energy or memory.</p>`);
 };
@@ -81,7 +81,7 @@ function learn() {
   const up = upNext(), t = up ? up[0] : TOPICS[0], fresh = !Object.keys(st.done).length, x = xpToday(), n = due().length;
   return `<section class="hero" ${paint(t)}><div class="wrap"><div>
     <h1>${up ? up[0].lessons[up[1]].t : "You've finished every lesson"}</h1>
-    <p>${up ? `${up[0].lessons[up[1]].d}. ${fresh ? "Your first lesson takes about three minutes." : `Next up in ${t.name}.`}` : "Keep it all fresh with daily reviews, or replay a lesson."}</p>
+    <p>${up ? `${up[0].lessons[up[1]].d}. ${fresh ? "Your first lesson takes about five minutes." : `Next up in ${t.name}.`}` : "Keep it all fresh with daily reviews, or replay a lesson."}</p>
     <a class="btn on" href="${up ? `#lesson-${t.id}-${up[1]}` : "#review"}">${up ? (fresh ? "Start learning" : "Continue") : "Go to review"}</a></div>${art(t.id)}</div></section>
   <section class="wrap today"><div><h2>${x >= st.goal ? "Daily goal reached" : "Today's goal"}</h2>${meter(x / st.goal, "Daily goal")}<p>${x} of ${st.goal} XP</p></div>
     ${n ? `<a class="btn ghost" href="#practice">Review ${plural(n, "question")}</a>` : ""}</section>
@@ -161,7 +161,7 @@ function step() {
   S.checked = false; S.pick = null; S.wrongPair = false;
   let body, foot = `<button class="btn" id="go" disabled>Check</button>`;
   if (s.lecture) {
-    body = `<article class="lecture" ${paint(t)}><h1 tabindex="-1">${s.lecture.t}</h1><p class="sub">${s.lecture.d}</p>${s.lecture.cards.map(([h, p, v]) => `<section class="card">${visual(v)}<div class="txt"><h2>${h}</h2><p>${p}</p></div></section>`).join("")}</article>`;
+    body = `<article class="lecture" ${paint(t)}><h1 tabindex="-1">${s.lecture.t}</h1><p class="sub">${s.lecture.d}</p>${s.lecture.cards.map(([h, p, v], i) => `<section class="card">${visual(v)}<div class="txt"><h2>${h}</h2><p>${p}</p>${s.lecture.more?.[i] ? `<p>${s.lecture.more[i]}</p>` : ""}</div></section>`).join("")}${s.lecture.story ? `<section class="story"><h2>${s.lecture.story[0]}</h2><p>${s.lecture.story[1]}</p></section>` : ""}</article>`;
     foot = `<button class="btn" id="go">Start the quiz</button>`;
   } else {
     const [k, text, a] = s.q; let area;

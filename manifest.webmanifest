@@ -1,7 +1,7 @@
 {
   "name": "Imprint",
   "short_name": "Imprint",
-  "description": "Learn something new every day in three-minute lessons.",
+  "description": "Learn something new every day in short lessons.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -1,6 +1,6 @@
 # Imprint
 
-Learn a little about everything, in three-minute lessons. Imprint is a web app you can add to your phone's home screen. It has 23 topics and 121 lessons, plus an atlas of 197 countries with a capitals quiz, with daily goals, streaks and reviews that bring questions back before you forget them.
+Learn a little about everything, in five-minute lessons. Imprint is a web app you can add to your phone's home screen. It has 23 topics and 121 lessons, plus an atlas of 197 countries with a capitals quiz, with daily goals, streaks and reviews that bring questions back before you forget them.
 
 ## Put it online (free)
 
@@ -22,13 +22,14 @@ There is nothing to build. In this folder, run `python3 -m http.server`, then op
 
 ## Add lessons
 
-Everything is in `content.js`, and the format is explained at the top of that file. Run `node check-content.js` afterwards to catch mistakes. Add new lessons at the **end** of a topic, because saved progress refers to a lesson by its position. A new topic also needs a picture in `art.js`.
+The cards and quizzes are in `content.js`, and the longer lecture text is in `lectures.js`. Each format is explained at the top of its file. Run `node check-content.js` afterwards to catch mistakes. Add new lessons at the **end** of a topic, because saved progress refers to a lesson by its position. A new topic also needs a picture in `art.js`.
 
 ## Files
 
 | File | What it does |
 | --- | --- |
 | `content.js` | Topics, lessons and questions |
+| `lectures.js` | The longer text and closing story of each lecture |
 | `atlas.js` | Countries, capitals, history and both world wars |
 | `art.js` | Topic pictures, icons and Inky the mascot |
 | `app.js` | Screens, lessons, progress and reviews |

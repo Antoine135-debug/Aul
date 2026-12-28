@@ -117,3 +117,6 @@ dialog{width:min(420px,calc(100% - 40px));border:0;border-radius:24px;padding:26
 .land>p{max-width:68ch;padding:0 4px}.land dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}.land dl div{background:var(--panel);border-radius:14px;padding:12px 16px}.land dt{font-size:14px;color:var(--soft)}.land dd{font:600 16px/1.4 Figtree,sans-serif}
 .none a{font-weight:600}
 @media(max-width:600px){.globe{padding:14px 18px;gap:12px}.filters{width:100%}.filters select{width:100%}}
+
+.lecture .txt p+p{margin-top:14px}.lecture .txt p,.story p{font-size:18px;line-height:1.6}
+.story{background:var(--c);color:var(--on);border-radius:28px;padding:28px 26px 32px}.story h2{font-size:28px}.story p{margin-top:12px}
